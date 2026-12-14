@@ -1,9 +1,13 @@
-html_content = r"""<!DOCTYPE html>
+# Build ultra-detailed BPSC TRE + Teaching Exams Python Master Notes (v2) with 110 Interactive MCQs
+
+html_parts = []
+
+html_parts.append(r"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BPSC TRE Computer Science — Complete Python Notes (Beginner to Advance)</title>
+<title>BPSC TRE &amp; Teaching Exams — Ultra-Detailed Python Master Notes + 110 MCQs</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -12,29 +16,31 @@ html_content = r"""<!DOCTYPE html>
     --text: #0f172a;
     --text-muted: #475569;
     --border: #e2e8f0;
-    --primary: #2563eb;
+    --primary: #1d4ed8;
     --primary-soft: #eff6ff;
-    --accent: #0ea5e9;
-    --success: #16a34a;
+    --accent: #0284c7;
+    --success: #15803d;
     --success-bg: #f0fdf4;
-    --warning: #d97706;
+    --warning: #b45309;
     --warning-bg: #fffbeb;
-    --danger: #dc2626;
+    --danger: #b91c1c;
     --danger-bg: #fef2f2;
+    --purple: #6d28d9;
+    --purple-bg: #f5f3ff;
     --code-bg: #0f172a;
     --code-text: #e2e8f0;
-    --sidebar-w: 290px;
-    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --sidebar-w: 300px;
+    --shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
   }
   [data-theme="dark"] {
-    --bg: #0b1120;
+    --bg: #090d16;
     --surface: #111827;
     --surface-2: #1e293b;
     --text: #f1f5f9;
     --text-muted: #94a3b8;
-    --border: #1e293b;
+    --border: #263244;
     --primary: #60a5fa;
-    --primary-soft: #1e3a5f;
+    --primary-soft: #172554;
     --accent: #38bdf8;
     --success: #4ade80;
     --success-bg: #052e16;
@@ -42,9 +48,11 @@ html_content = r"""<!DOCTYPE html>
     --warning-bg: #451a03;
     --danger: #f87171;
     --danger-bg: #450a0a;
+    --purple: #c4b5fd;
+    --purple-bg: #2e1065;
     --code-bg: #020617;
     --code-text: #e2e8f0;
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -52,7 +60,7 @@ html_content = r"""<!DOCTYPE html>
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.68;
+    line-height: 1.7;
     display: flex;
     min-height: 100vh;
   }
@@ -65,26 +73,17 @@ html_content = r"""<!DOCTYPE html>
     position: fixed;
     top: 0; left: 0; bottom: 0;
     overflow-y: auto;
-    padding: 20px 16px;
+    padding: 18px 14px 40px;
     z-index: 100;
     transition: transform 0.25s ease;
   }
   .sidebar-header {
-    padding-bottom: 14px;
+    padding-bottom: 12px;
     border-bottom: 1px solid var(--border);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
-  .brand {
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: var(--primary);
-    letter-spacing: -0.02em;
-  }
-  .brand-sub {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
+  .brand { font-size: 1.08rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+  .brand-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
   .search-box {
     width: 100%;
     padding: 8px 12px;
@@ -92,26 +91,26 @@ html_content = r"""<!DOCTYPE html>
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
-    font-size: 0.85rem;
-    margin-bottom: 14px;
+    font-size: 0.84rem;
+    margin-bottom: 12px;
     outline: none;
   }
   .search-box:focus { border-color: var(--primary); }
   .nav-group-title {
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--text-muted);
-    margin: 14px 0 6px 8px;
+    margin: 14px 0 5px 8px;
   }
   .nav-link {
     display: block;
-    padding: 7px 10px;
+    padding: 6px 10px;
     border-radius: 7px;
     color: var(--text-muted);
     text-decoration: none;
-    font-size: 0.86rem;
+    font-size: 0.83rem;
     font-weight: 500;
     transition: all 0.15s;
     margin-bottom: 2px;
@@ -122,19 +121,19 @@ html_content = r"""<!DOCTYPE html>
     font-weight: 600;
   }
 
-  /* Main Content */
+  /* Main */
   .main {
     margin-left: var(--sidebar-w);
     flex: 1;
-    max-width: 1040px;
-    padding: 32px 40px 80px;
+    max-width: 1120px;
+    padding: 28px 36px 90px;
   }
   .topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 28px;
+    gap: 10px;
+    margin-bottom: 22px;
     flex-wrap: wrap;
   }
   .menu-btn {
@@ -147,54 +146,40 @@ html_content = r"""<!DOCTYPE html>
     cursor: pointer;
     font-weight: 600;
   }
-  .controls {
-    display: flex;
-    gap: 10px;
-    margin-left: auto;
-  }
+  .controls { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
   .btn {
     background: var(--surface);
     border: 1px solid var(--border);
     color: var(--text);
-    padding: 7px 14px;
+    padding: 7px 13px;
     border-radius: 8px;
-    font-size: 0.84rem;
+    font-size: 0.83rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s;
   }
   .btn:hover { border-color: var(--primary); color: var(--primary); }
-  .btn-primary {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .btn-primary:hover { opacity: 0.9; color: #fff; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover { opacity: 0.92; color: #fff; }
 
   /* Hero */
   .hero {
-    background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
     color: #fff;
     padding: 32px;
     border-radius: 16px;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
     box-shadow: var(--shadow);
   }
-  .hero h1 { font-size: 1.9rem; line-height: 1.25; margin-bottom: 10px; }
-  .hero p { opacity: 0.92; font-size: 0.98rem; max-width: 760px; }
-  .hero-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 16px;
-  }
+  .hero h1 { font-size: 1.85rem; line-height: 1.25; margin-bottom: 10px; }
+  .hero p { opacity: 0.93; font-size: 0.97rem; max-width: 820px; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .badge {
     background: rgba(255,255,255,0.18);
     padding: 4px 12px;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     font-weight: 600;
-    backdrop-filter: blur(4px);
   }
 
   /* Module Cards */
@@ -223,146 +208,128 @@ html_content = r"""<!DOCTYPE html>
     margin-bottom: 14px;
     padding-bottom: 10px;
     border-bottom: 2px solid var(--border);
-    color: var(--text);
   }
   .module h3 {
     font-size: 1.12rem;
     margin: 22px 0 10px;
     color: var(--primary);
   }
-  .module h4 {
-    font-size: 0.98rem;
-    margin: 14px 0 6px;
-    color: var(--text);
-  }
-  p { margin-bottom: 11px; }
+  .module h4 { font-size: 0.98rem; margin: 14px 0 6px; color: var(--accent); }
+  p { margin-bottom: 10px; }
   ul, ol { margin: 8px 0 14px 22px; }
   li { margin-bottom: 5px; }
 
-  /* Code Blocks */
+  /* Code */
   pre {
     background: var(--code-bg);
     color: var(--code-text);
-    padding: 16px 18px;
+    padding: 15px 18px;
     border-radius: 10px;
     overflow-x: auto;
     font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     line-height: 1.55;
-    margin: 12px 0 16px;
+    margin: 10px 0 16px;
     border: 1px solid #1e293b;
   }
   code {
     font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
-    font-size: 0.87em;
+    font-size: 0.86em;
     background: var(--surface-2);
     padding: 2px 6px;
     border-radius: 5px;
     color: var(--primary);
   }
-  pre code {
-    background: none;
-    padding: 0;
-    color: inherit;
-    font-size: inherit;
-  }
-  .kw { color: #c084fc; font-weight: 600; }
-  .fn { color: #60a5fa; }
-  .str { color: #86efac; }
-  .num { color: #fbbf24; }
-  .cm { color: #64748b; font-style: italic; }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
 
   /* Callouts */
   .callout {
-    padding: 14px 18px;
+    padding: 13px 17px;
     border-radius: 10px;
     margin: 14px 0;
     border-left: 4px solid;
-    font-size: 0.93rem;
+    font-size: 0.92rem;
   }
   .callout-title {
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 4px;
     display: block;
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
   }
   .tip { background: var(--success-bg); border-color: var(--success); }
   .tip .callout-title { color: var(--success); }
   .trap { background: var(--danger-bg); border-color: var(--danger); }
   .trap .callout-title { color: var(--danger); }
+  .fact { background: var(--purple-bg); border-color: var(--purple); }
+  .fact .callout-title { color: var(--purple); }
   .note { background: var(--warning-bg); border-color: var(--warning); }
   .note .callout-title { color: var(--warning); }
 
   /* Tables */
-  .table-wrap { overflow-x: auto; margin: 14px 0 18px; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.88rem;
-  }
-  th, td {
-    border: 1px solid var(--border);
-    padding: 10px 12px;
-    text-align: left;
-    vertical-align: top;
-  }
-  th {
-    background: var(--surface-2);
-    font-weight: 700;
-    color: var(--text);
-  }
+  .table-wrap { overflow-x: auto; margin: 12px 0 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+  th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; color: var(--text); }
   tr:nth-child(even) td { background: rgba(148, 163, 184, 0.04); }
 
-  /* Quiz / MCQ Section */
+  /* Quiz */
   .quiz-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     background: var(--surface-2);
     padding: 14px 18px;
     border-radius: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    border: 1px solid var(--border);
   }
-  .score-pill {
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: var(--primary);
+  .score-pill { font-weight: 800; font-size: 0.95rem; color: var(--primary); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .filter-chip {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
   }
+  .filter-chip.active, .filter-chip:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
   .mcq-card {
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
     background: var(--surface);
   }
-  .mcq-q {
-    font-weight: 700;
-    margin-bottom: 12px;
-    font-size: 0.96rem;
-  }
+  .mcq-q { font-weight: 700; margin-bottom: 10px; font-size: 0.95rem; }
   .mcq-tag {
-    font-size: 0.72rem;
-    font-weight: 600;
-    background: var(--surface-2);
-    color: var(--text-muted);
+    font-size: 0.71rem;
+    font-weight: 700;
+    background: var(--primary-soft);
+    color: var(--primary);
     padding: 2px 8px;
     border-radius: 6px;
     margin-left: 6px;
   }
-  .options { display: grid; gap: 8px; }
+  .options { display: grid; gap: 7px; }
   .opt-btn {
     text-align: left;
-    padding: 10px 14px;
+    padding: 9px 13px;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
     cursor: pointer;
-    font-size: 0.9rem;
+    font-size: 0.89rem;
     transition: all 0.15s;
   }
   .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
@@ -370,25 +337,25 @@ html_content = r"""<!DOCTYPE html>
   .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); font-weight: 700; }
   .mcq-exp {
     display: none;
-    margin-top: 12px;
+    margin-top: 10px;
     padding: 10px 14px;
     border-radius: 8px;
     background: var(--primary-soft);
-    font-size: 0.88rem;
+    font-size: 0.87rem;
     border-left: 3px solid var(--primary);
   }
   .mcq-exp.show { display: block; }
 
-  @media (max-width: 900px) {
+  @media (max-width: 920px) {
     .sidebar { transform: translateX(-100%); }
-    .sidebar.open { transform: translateX(0); box-shadow: 4px 0 24px rgba(0,0,0,0.2); }
-    .main { margin-left: 0; padding: 20px 16px 60px; }
+    .sidebar.open { transform: translateX(0); box-shadow: 4px 0 24px rgba(0,0,0,0.25); }
+    .main { margin-left: 0; padding: 18px 14px 60px; }
     .menu-btn { display: inline-block; }
   }
   @media print {
-    .sidebar, .topbar, .btn { display: none !important; }
+    .sidebar, .topbar, .btn, .filter-bar { display: none !important; }
     .main { margin-left: 0; max-width: 100%; padding: 0; }
-    .module { box-shadow: none; break-inside: avoid; }
+    .module { box-shadow: none; }
     .mcq-exp { display: block !important; }
   }
 </style>
@@ -397,28 +364,34 @@ html_content = r"""<!DOCTYPE html>
 
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
-    <div class="brand">BPSC TRE — Python Master</div>
-    <div class="brand-sub">Computer Science (Class 11–12 PGT)</div>
+    <div class="brand">BPSC TRE — Python Ultra Master</div>
+    <div class="brand-sub">BPSC TRE • KVS • NVS • DSSSB • STET</div>
   </div>
-  <input type="text" class="search-box" id="searchInput" placeholder="Filter topics or keywords...">
-  <div class="nav-group-title">Core Foundations</div>
-  <a class="nav-link" href="#m1">1. Python Fundamentals & PVM</a>
-  <a class="nav-link" href="#m2">2. Data Types & Operators</a>
-  <a class="nav-link" href="#m3">3. Control Flow & Loops</a>
-  <a class="nav-link" href="#m4">4. Strings & Manipulation</a>
-  <div class="nav-group-title">Data Structures & Functions</div>
-  <a class="nav-link" href="#m5">5. List, Tuple, Set & Dict</a>
-  <a class="nav-link" href="#m6">6. Functions, Scope & Modules</a>
-  <a class="nav-link" href="#m7">7. File Handling (Text/Bin/CSV)</a>
-  <a class="nav-link" href="#m8">8. Exception Handling</a>
-  <div class="nav-group-title">Advanced & Exam Core</div>
-  <a class="nav-link" href="#m9">9. Object-Oriented Programming</a>
-  <a class="nav-link" href="#m10">10. DSA in Python (Stack/Sort)</a>
-  <a class="nav-link" href="#m11">11. Pandas, NumPy & MySQL</a>
-  <a class="nav-link" href="#m12">12. Iterators, Generators & Regex</a>
-  <div class="nav-group-title">Practice & Revision</div>
-  <a class="nav-link" href="#cheatsheet">Quick Revision Cheat Sheet</a>
-  <a class="nav-link" href="#mcqs">50 Interactive BPSC MCQs</a>
+  <input type="text" class="search-box" id="searchInput" placeholder="Search sidebar topics...">
+  <div class="nav-group-title">Part I: Core Foundations</div>
+  <a class="nav-link" href="#m1">1. History, PVM &amp; Execution Model</a>
+  <a class="nav-link" href="#m2">2. Tokens, Memory &amp; I/O</a>
+  <a class="nav-link" href="#m3">3. Data Types, Numbers &amp; Casting</a>
+  <a class="nav-link" href="#m4">4. Operators, Bitwise &amp; Precedence</a>
+  <a class="nav-link" href="#m5">5. Control Flow, Loops &amp; Match</a>
+  <div class="nav-group-title">Part II: Built-in Data Structures</div>
+  <a class="nav-link" href="#m6">6. Strings &amp; Formatting</a>
+  <a class="nav-link" href="#m7">7. Lists, Comprehensions &amp; Copying</a>
+  <a class="nav-link" href="#m8">8. Tuples, Sets &amp; Dictionaries</a>
+  <div class="nav-group-title">Part III: Modular &amp; File Systems</div>
+  <a class="nav-link" href="#m9">9. Functions, Scope, Lambda &amp; Modules</a>
+  <a class="nav-link" href="#m10">10. File Handling (Text, Binary, CSV)</a>
+  <a class="nav-link" href="#m11">11. Exception Handling &amp; Debugging</a>
+  <div class="nav-group-title">Part IV: OOP, DSA &amp; Data Stack</div>
+  <a class="nav-link" href="#m12">12. Object-Oriented Programming</a>
+  <a class="nav-link" href="#m13">13. DSA in Python (Stack, Queue, Sort)</a>
+  <a class="nav-link" href="#m14">14. NumPy, Pandas &amp; Matplotlib</a>
+  <a class="nav-link" href="#m15">15. Python–MySQL Connectivity</a>
+  <a class="nav-link" href="#m16">16. Advanced Python (Gen/Dec/Regex)</a>
+  <div class="nav-group-title">Part V: Exam Arsenal</div>
+  <a class="nav-link" href="#output-traps">17. Top 20 Output-Tracing Traps</a>
+  <a class="nav-link" href="#facts-sheet">18. 50 Golden Teaching-Exam Facts</a>
+  <a class="nav-link" href="#mcqs">19. 110 Interactive Exam MCQs</a>
 </aside>
 
 <main class="main">
@@ -426,191 +399,244 @@ html_content = r"""<!DOCTYPE html>
     <button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Menu</button>
     <div class="controls">
       <button class="btn" onclick="toggleTheme()">🌓 Dark / Light</button>
-      <button class="btn" onclick="window.print()">🖨️ Print / PDF</button>
+      <button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
     </div>
   </div>
 
   <section class="hero">
-    <h1>Complete Python Notes for BPSC TRE Computer Science</h1>
-    <p>A comprehensive, exam-focused handbook covering NCERT Class 11 &amp; 12 Computer Science / Informatics Practices + Advanced Python concepts, output-tracing tricks, comparison tables, and 50 interactive MCQs.</p>
+    <h1>Ultra-Detailed Python Master Notes for BPSC TRE &amp; All CS Teaching Exams</h1>
+    <p>Exhaustive, zero-gap handbook covering NCERT Class 11 &amp; 12 Computer Science + Informatics Practices + Graduation-level Python (BPSC TRE 1.0–4.0, KVS PGT, NVS PGT, DSSSB TGT/PGT, Bihar STET, EMRS). Packed with 25+ comparison tables, memory internals, output-tracing traps, 50 golden facts, and 110 interactive MCQs.</p>
     <div class="hero-badges">
-      <span class="badge">12 Complete Modules</span>
-      <span class="badge">Beginner → Advance</span>
-      <span class="badge">Exam Traps &amp; Shortcuts</span>
-      <span class="badge">50 Interactive MCQs</span>
-      <span class="badge">100% Offline HTML</span>
+      <span class="badge">16 Ultra-Detailed Chapters</span>
+      <span class="badge">25+ Comparison Tables</span>
+      <span class="badge">20 Output-Tracing Traps</span>
+      <span class="badge">50 Golden One-Liner Facts</span>
+      <span class="badge">110 Interactive MCQs</span>
     </div>
   </section>
+""")
 
+# MODULES 1 to 5
+html_parts.append(r"""
   <!-- MODULE 1 -->
   <section class="module" id="m1">
-    <span class="module-tag">Module 01 • Beginner</span>
-    <h2>1. Python Fundamentals &amp; Execution Model</h2>
-    <p><strong>Python</strong> was created by <strong>Guido van Rossum</strong> and released in <strong>1991</strong> (named after the BBC comedy show <em>Monty Python's Flying Circus</em>). It is a high-level, interpreted, dynamically typed, object-oriented, and garbage-collected programming language.</p>
+    <span class="module-tag">Chapter 01 • Foundations &amp; Internals</span>
+    <h2>1. Python History, Architecture, PVM &amp; Execution Model</h2>
+    <p><strong>Python</strong> is a general-purpose, high-level, interpreted, dynamically typed, object-oriented, and garbage-collected programming language conceived in the late 1980s and released on <strong>February 20, 1991</strong> by <strong>Guido van Rossum</strong> at <strong>CWI (Centrum Wiskunde &amp; Informatica), Netherlands</strong>. It was developed as a successor to the <strong>ABC programming language</strong> and named after the British comedy troupe <em>Monty Python's Flying Circus</em>.</p>
 
-    <h3>1.1 How Python Executes Code (CPython Internals)</h3>
-    <ol>
-      <li><strong>Source Code (<code>.py</code>):</strong> Human-readable Python script.</li>
-      <li><strong>Compiler:</strong> Compiles source code into platform-independent <strong>Bytecode (<code>.pyc</code>)</strong> stored in <code>__pycache__</code>.</li>
-      <li><strong>PVM (Python Virtual Machine):</strong> The runtime engine that interprets bytecode line-by-line into machine code.</li>
-    </ol>
-    <div class="callout tip">
-      <span class="callout-title">Exam Tip</span>
-      Python is <strong>both compiled and interpreted</strong>, though commonly called an <em>interpreted language</em> because the compilation to bytecode is automatic and hidden from the user.
+    <div class="callout fact">
+      <span class="callout-title">Must-Know Teaching Exam Facts (History &amp; Implementations)</span>
+      <ul>
+        <li><strong>Python 1.0:</strong> Jan 1994 | <strong>Python 2.0:</strong> Oct 2000 (End-of-Life: Jan 1, 2020) | <strong>Python 3.0 (Python 3000 / Py3k):</strong> Dec 3, 2008 (NOT backward compatible with Python 2).</li>
+        <li><strong>Python Implementations:</strong> <strong>CPython</strong> (default, written in C), <strong>Jython</strong> (runs on JVM / Java), <strong>IronPython</strong> (runs on .NET CLR), <strong>PyPy</strong> (written in RPython with JIT compiler — fastest), <strong>MicroPython</strong> (microcontrollers).</li>
+        <li><strong>PEP 8:</strong> Official Style Guide for Python Code (4 spaces per indentation level, max 79 chars per line, <code>snake_case</code> for functions/variables, <code>PascalCase</code> for classes, <code>UPPER_CASE</code> for constants).</li>
+        <li><strong>PEP 20 (Zen of Python):</strong> Run <code>import this</code> to display Tim Peters' 19 guiding aphorisms ("Readability counts", "Explicit is better than implicit").</li>
+      </ul>
     </div>
 
-    <h3>1.2 Python Tokens (Smallest Individual Units)</h3>
-    <ul>
-      <li><strong>Keywords:</strong> Reserved words with special meaning (35 keywords in Python 3.x). Only <strong>3 keywords start with a capital letter</strong>: <code>True</code>, <code>False</code>, <code>None</code>. Check via <code>import keyword; print(keyword.kwlist)</code>.</li>
-      <li><strong>Identifiers:</strong> Names given to variables, functions, classes. Rules:
-        <ul>
-          <li>Can contain letters (<code>a-z, A-Z</code>), digits (<code>0-9</code>), and underscore (<code>_</code>).</li>
-          <li><strong>Cannot start with a digit</strong> (<code>1abc</code> is invalid; <code>_abc</code> is valid).</li>
-          <li>Cannot be a keyword; case-sensitive (<code>Age</code> ≠ <code>age</code>); no spaces or special symbols (<code>@</code>, <code>$</code>, <code>-</code>).</li>
-        </ul>
-      </li>
-      <li><strong>Literals:</strong> Constant values (<code>10</code>, <code>3.14</code>, <code>"BPSC"</code>, <code>True</code>, <code>None</code>).</li>
-      <li><strong>Operators &amp; Punctuators:</strong> <code>+</code>, <code>-</code>, <code>=</code>, <code>()</code>, <code>[]</code>, <code>{}</code>, <code>:</code>, <code>,</code>.</li>
-    </ul>
+    <h3>1.1 How Python Executes a Program (CPython Pipeline)</h3>
+    <ol>
+      <li><strong>Source Code (<code>program.py</code>):</strong> Written by programmer in plain text (UTF-8 by default in Python 3).</li>
+      <li><strong>Lexer &amp; Parser:</strong> Breaks code into tokens and builds an <strong>AST (Abstract Syntax Tree)</strong>. Syntax errors are caught here <em>before</em> execution begins.</li>
+      <li><strong>Bytecode Compiler:</strong> Compiles AST into platform-independent, low-level <strong>Bytecode (<code>.pyc</code>)</strong> saved inside the <code>__pycache__</code> folder.</li>
+      <li><strong>PVM (Python Virtual Machine):</strong> The runtime interpreter loop that reads bytecode instructions one by one and executes them on the host CPU.</li>
+    </ol>
 
-    <h3>1.3 Variables, Memory Model &amp; Dynamic Typing</h3>
-    <p>In Python, variables do <strong>not</strong> store values directly; they store <strong>references (memory addresses)</strong> to objects. Everything in Python is an object.</p>
-<pre><code>x = 10
-y = 10
-print(id(x) == id(y))   # True (Small integer caching: -5 to 256)
-print(type(x))          # &lt;class 'int'&gt;
+    <h3>1.2 Comparison: Python 2 vs Python 3 (Frequent BPSC / KVS Question)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Python 2.x</th><th>Python 3.x</th></tr></thead>
+        <tbody>
+          <tr><td><code>print</code></td><td>Statement: <code>print "Hello"</code></td><td>Built-in Function: <code>print("Hello")</code></td></tr>
+          <tr><td>Integer Division (<code>5 / 2</code>)</td><td><code>2</code> (floor integer division)</td><td><code>2.5</code> (true float division; use <code>//</code> for floor)</td></tr>
+          <tr><td>User Input</td><td><code>raw_input()</code> (str) &amp; <code>input()</code> (eval)</td><td>Only <code>input()</code> (always returns <code>str</code>)</td></tr>
+          <tr><td>Default String Encoding</td><td>ASCII (<code>str</code> vs <code>unicode</code>)</td><td>Unicode UTF-8 (<code>str</code> vs <code>bytes</code>)</td></tr>
+          <tr><td>Range Function</td><td><code>range()</code> returns list; <code>xrange()</code> returns iterator</td><td><code>range()</code> returns lazy range object; <code>xrange()</code> removed</td></tr>
+          <tr><td><code>round(2.5)</code></td><td><code>3.0</code> (round half away from zero)</td><td><code>2</code> (<strong>Banker's Rounding</strong> — round half to even!)</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-a, b = 5, 10
-a, b = b, a             # Pythonic swap without temp variable!
-print(a, b)             # 10 5</code></pre>
-
-    <h3>1.4 Input &amp; Output Functions</h3>
-<pre><code># input() ALWAYS returns a string (str)
-age = int(input("Enter age: "))
-
-# print() parameters: sep=' ', end='\n'
-print("BPSC", "TRE", "CS", sep="-", end="!\n")
-# Output: BPSC-TRE-CS!</code></pre>
-    <div class="callout trap">
-      <span class="callout-title">BPSC Favorite Trap</span>
-      <code>x = input()</code> followed by <code>print(x * 2)</code> when input is <code>5</code> outputs <code>55</code> (string repetition), NOT <code>10</code>! Always check whether <code>int()</code> or <code>float()</code> is applied.
+    <h3>1.3 Comparison: Interactive Mode vs Script Mode</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Aspect</th><th>Interactive Mode (REPL / <code>&gt;&gt;&gt;</code>)</th><th>Script Mode (<code>.py</code> file)</th></tr></thead>
+        <tbody>
+          <tr><td>Execution</td><td>Executes one statement at a time immediately</td><td>Executes entire saved file from top to bottom</td></tr>
+          <tr><td>Saving Code</td><td>Cannot save code for future reuse</td><td>Saved permanently as <code>.py</code> file</td></tr>
+          <tr><td>Best For</td><td>Testing snippets, quick calculations, debugging</td><td>Writing multi-line programs and production apps</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
   <!-- MODULE 2 -->
   <section class="module" id="m2">
-    <span class="module-tag">Module 02 • Beginner</span>
-    <h2>2. Data Types, Type Casting &amp; Operators</h2>
+    <span class="module-tag">Chapter 02 • Tokens &amp; Memory</span>
+    <h2>2. Python Tokens, Memory Model &amp; I/O</h2>
+    <p>A <strong>Token</strong> (lexical unit) is the smallest individual unit in a Python program. Python has <strong>5 categories of tokens</strong>: Keywords, Identifiers, Literals, Operators, and Punctuators (Delimiters).</p>
 
-    <h3>2.1 Mutable vs. Immutable Data Types (High Weightage!)</h3>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Category</th><th>Data Types</th><th>Can Modify In-Place?</th><th>Same <code>id()</code> after change?</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Immutable</strong></td><td><code>int</code>, <code>float</code>, <code>complex</code>, <code>bool</code>, <code>str</code>, <code>tuple</code>, <code>frozenset</code>, <code>bytes</code>, <code>NoneType</code></td><td>No (creates new object)</td><td>No (new memory address)</td></tr>
-          <tr><td><strong>Mutable</strong></td><td><code>list</code>, <code>dict</code>, <code>set</code>, <code>bytearray</code></td><td>Yes</td><td>Yes (same memory address)</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>2.2 Truthy &amp; Falsy Values</h3>
-    <p>In Boolean context (<code>bool(x)</code>), only these are <strong>False (Falsy)</strong>: <code>0</code>, <code>0.0</code>, <code>0j</code>, <code>""</code>, <code>[]</code>, <code>()</code>, <code>{}</code>, <code>set()</code>, <code>None</code>, <code>False</code>. Everything else (including <code>"False"</code> or <code>[0]</code>) is <strong>True</strong>!</p>
-
-    <h3>2.3 Tricky Operators in Python</h3>
+    <h3>2.1 Keywords (35 Reserved Words in Python 3.x)</h3>
+    <p>Keywords cannot be used as variable, function, or class names. Check programmatically via <code>import keyword; len(keyword.kwlist)</code>.</p>
     <ul>
-      <li><strong>Division (<code>/</code>) vs Floor Division (<code>//</code>):</strong> <code>/</code> <em>always</em> returns a <code>float</code> (<code>10 / 2 == 5.0</code>). <code>//</code> rounds <strong>down toward negative infinity</strong> (<code>-7 // 2 == -4</code>, NOT <code>-3</code>!).</li>
-      <li><strong>Modulo (<code>%</code>) with Negative Numbers:</strong> Result always takes the sign of the <strong>divisor</strong>: <code>a % b = a - (a // b) * b</code>. So <code>-7 % 2 == 1</code> and <code>7 % -2 == -1</code>.</li>
-      <li><strong>Exponentiation (<code>**</code>):</strong> Only operator that is <strong>Right-to-Left associative</strong>! <code>2 ** 3 ** 2</code> = <code>2 ** (3 ** 2)</code> = <code>2 ** 9</code> = <code>512</code> (NOT <code>64</code>!).</li>
-      <li><strong>Logical Operators Return Values (Short-Circuiting):</strong>
-        <ul>
-          <li><code>A and B</code>: returns <code>A</code> if <code>A</code> is falsy, else returns <code>B</code>. Example: <code>0 and 5</code> → <code>0</code>; <code>3 and 5</code> → <code>5</code>.</li>
-          <li><code>A or B</code>: returns <code>A</code> if <code>A</code> is truthy, else returns <code>B</code>. Example: <code>3 or 5</code> → <code>3</code>; <code>0 or 5</code> → <code>5</code>.</li>
-        </ul>
-      </li>
-      <li><strong>Identity (<code>is</code>) vs Equality (<code>==</code>):</strong> <code>==</code> compares <strong>values</strong>; <code>is</code> compares <strong>memory addresses (<code>id()</code>)</strong>.</li>
-      <li><strong>Bitwise NOT (<code>~x</code>):</strong> Always equals <code>-(x + 1)</code>. So <code>~5 == -6</code> and <code>~(-5) == 4</code>.</li>
+      <li><strong>Only 3 capitalized keywords:</strong> <code>True</code>, <code>False</code>, <code>None</code>. All other 32 are strictly lowercase!</li>
+      <li><strong>Soft Keywords (Python 3.10+):</strong> <code>match</code>, <code>case</code>, <code>_</code>, <code>type</code> (act as keywords only in specific contexts; still valid as variable names!).</li>
+      <li><strong>Common Exam Trap:</strong> <code>print</code>, <code>int</code>, <code>len</code>, <code>eval</code>, <code>input</code> are <strong>built-in functions/types, NOT keywords</strong>! (Though overwriting them is bad practice, Python allows <code>len = 5</code>).</li>
     </ul>
 
-    <h3>2.4 Operator Precedence (Highest to Lowest)</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Priority</th><th>Operators</th><th>Associativity</th></tr></thead>
-        <tbody>
-          <tr><td>1 (Highest)</td><td><code>()</code> Parentheses</td><td>Left to Right</td></tr>
-          <tr><td>2</td><td><code>**</code> Exponentiation</td><td><strong>Right to Left</strong></td></tr>
-          <tr><td>3</td><td><code>+x</code>, <code>-x</code>, <code>~x</code> Unary</td><td>Right to Left</td></tr>
-          <tr><td>4</td><td><code>*</code>, <code>/</code>, <code>//</code>, <code>%</code></td><td>Left to Right</td></tr>
-          <tr><td>5</td><td><code>+</code>, <code>-</code></td><td>Left to Right</td></tr>
-          <tr><td>6</td><td><code>&lt;&lt;</code>, <code>&gt;&gt;</code> Bitwise Shifts</td><td>Left to Right</td></tr>
-          <tr><td>7</td><td><code>&amp;</code> → <code>^</code> → <code>|</code> (Bitwise AND, XOR, OR)</td><td>Left to Right</td></tr>
-          <tr><td>8</td><td><code>==, !=, &lt;, &lt;=, &gt;, &gt;=, is, in</code></td><td>Left to Right</td></tr>
-          <tr><td>9</td><td><code>not</code> → <code>and</code> → <code>or</code></td><td>Left to Right</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <h3>2.2 Identifiers &amp; Naming Conventions</h3>
+    <ul>
+      <li>Allowed characters: <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, and underscore (<code>_</code>).</li>
+      <li>Cannot start with a digit (<code>9data</code> ❌, <code>_9data</code> ✅). No max length limit. Case-sensitive (<code>Total</code> ≠ <code>total</code>).</li>
+      <li><strong>Special Underscore Conventions:</strong>
+        <ul>
+          <li><code>_var</code>: Weak internal use / protected convention.</li>
+          <li><code>__var</code>: Triggers <strong>Name Mangling</strong> inside a class (<code>_ClassName__var</code>).</li>
+          <li><code>__var__</code>: <strong>Dunder / Magic</strong> names reserved by Python (e.g., <code>__init__</code>, <code>__name__</code>).</li>
+          <li><code>_</code>: Throwaway variable in loops (<code>for _ in range(5):</code>) or last result in REPL.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>2.3 Memory Model: References, Interning &amp; Garbage Collection</h3>
+    <p>Python uses <strong>Dynamic Typing</strong> (type is attached to the <em>object</em> at runtime, not the variable name). Variables are simply labels pointing to objects in heap memory.</p>
+<pre><code>a = 256; b = 256
+print(a is b)   # True  (Small Integer Caching: Python caches ints from -5 to 256!)
+
+x = 1000; y = 1000
+# In REPL (separate lines), x is y is False! In a single script, compiler constant-folding may make it True.
+
+s1 = "hello"; s2 = "hello"
+print(s1 is s2) # True (String Interning for identifier-like strings)</code></pre>
+    <ul>
+      <li><strong>Garbage Collection:</strong> Python automatically frees unused memory using <strong>Reference Counting</strong> (primary mechanism, check via <code>sys.getrefcount(obj)</code>) + <strong>Cyclic Garbage Collector</strong> (handles circular references via <code>gc</code> module).</li>
+    </ul>
+
+    <h3>2.4 Input, Output &amp; Comments</h3>
+<pre><code># print(*objects, sep=' ', end='\n', file=sys.stdout, flush=False)
+print(1, 2, 3, sep=":", end=" | ")
+print(4, 5)
+# Output: 1:2:3 | 4 5
+
+# eval() evaluates a valid Python expression from string (CAREFUL: security risk in production!)
+val = eval("10 + 20 * 2")   # 50 (int)
+
+# Comments: Single-line uses #. Python has NO true multi-line comment syntax!
+# Triple quotes """...""" create a multi-line string literal (becomes a Docstring if first line of module/class/func).</code></pre>
   </section>
 
   <!-- MODULE 3 -->
   <section class="module" id="m3">
-    <span class="module-tag">Module 03 • Beginner</span>
-    <h2>3. Control Flow (Conditionals &amp; Loops)</h2>
+    <span class="module-tag">Chapter 03 • Data Types</span>
+    <h2>3. Data Types, Number Systems &amp; Type Conversion</h2>
 
-    <h3>3.1 Conditionals &amp; Ternary Expression</h3>
-<pre><code>marks = 78
-grade = "Pass" if marks &gt;= 40 else "Fail"   # Ternary operator
+    <h3>3.1 Complete Taxonomy of Built-in Data Types</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Category</th><th>Data Types</th><th>Mutable?</th><th>Ordered?</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Numeric</strong></td><td><code>int</code>, <code>float</code>, <code>complex</code></td><td>Immutable</td><td>N/A</td><td><code>42</code>, <code>3.14</code>, <code>2+3j</code></td></tr>
+          <tr><td><strong>Boolean</strong></td><td><code>bool</code> (subclass of <code>int</code>!)</td><td>Immutable</td><td>N/A</td><td><code>True</code> (1), <code>False</code> (0)</td></tr>
+          <tr><td><strong>Sequence</strong></td><td><code>str</code>, <code>tuple</code>, <code>range</code>, <code>bytes</code></td><td>Immutable</td><td>Yes</td><td><code>"abc"</code>, <code>(1,2)</code>, <code>range(5)</code></td></tr>
+          <tr><td><strong>Sequence (Mutable)</strong></td><td><code>list</code>, <code>bytearray</code></td><td><strong>Mutable</strong></td><td>Yes</td><td><code>[1, 2]</code></td></tr>
+          <tr><td><strong>Set Types</strong></td><td><code>set</code> (Mutable), <code>frozenset</code> (Immutable)</td><td>Set: Yes / Frozen: No</td><td>No</td><td><code>{1, 2}</code>, <code>frozenset({1})</code></td></tr>
+          <tr><td><strong>Mapping</strong></td><td><code>dict</code></td><td><strong>Mutable</strong></td><td>Yes (3.7+)</td><td><code>{'a': 1}</code></td></tr>
+          <tr><td><strong>None Type</strong></td><td><code>NoneType</code></td><td>Immutable</td><td>N/A</td><td><code>None</code></td></tr>
+        </tbody>
+      </table>
+    </div>
 
-# Chained comparison (valid in Python!)
-if 60 &lt;= marks &lt; 80:
-    print("First Division")</code></pre>
-
-    <h3>3.2 Loops: <code>for</code>, <code>while</code>, and <code>range()</code></h3>
+    <h3>3.2 Number Systems &amp; Floating-Point Precision</h3>
     <ul>
-      <li><code>range(stop)</code>: <code>0</code> to <code>stop - 1</code>.</li>
-      <li><code>range(start, stop, step)</code>: <code>step</code> cannot be <code>0</code> (raises <code>ValueError</code>). If <code>start &lt; stop</code> and <code>step &lt; 0</code>, loop executes <strong>0 times</strong>.</li>
-      <li><code>break</code>: immediately exits the innermost loop.</li>
-      <li><code>continue</code>: skips the rest of the current iteration and jumps to the next iteration.</li>
-      <li><code>pass</code>: null statement (placeholder); does nothing.</li>
+      <li><strong>Unlimited Precision <code>int</code>:</strong> Python 3 has NO <code>long</code> type and NO integer overflow (limited only by RAM).</li>
+      <li><strong>Number Prefixes:</strong> Binary <code>0b1010</code> (10), Octal <code>0o12</code> (10), Hexadecimal <code>0xA</code> (10).</li>
+      <li><strong>Conversion Functions:</strong> <code>bin(10)</code> → <code>'0b1010'</code>, <code>oct(10)</code> → <code>'0o12'</code>, <code>hex(10)</code> → <code>'0xa'</code> (all return strings!).</li>
+      <li><strong>Complex Numbers:</strong> Imaginary unit MUST be <code>j</code> or <code>J</code> (NOT <code>i</code>). Both <code>c.real</code> and <code>c.imag</code> are <strong>floats</strong>! Note: Complex numbers CANNOT be compared with <code>&lt;</code> or <code>&gt;</code> (raises <code>TypeError</code>).</li>
+      <li><strong>IEEE 754 Float Trap:</strong> <code>0.1 + 0.2 == 0.3</code> evaluates to <strong><code>False</code></strong> (because <code>0.1 + 0.2</code> is <code>0.30000000000000004</code> in binary!).</li>
+      <li><strong>Banker's Rounding:</strong> <code>round(2.5)</code> → <code>2</code>, <code>round(3.5)</code> → <code>4</code> (rounds ties to the nearest <strong>even</strong> integer!).</li>
     </ul>
 
-    <h3>3.3 The <code>for-else</code> / <code>while-else</code> Trap</h3>
-<pre><code>for i in range(3):
-    if i == 5:
-        break
-else:
-    print("Completed without break!")
-# Output: Completed without break!</code></pre>
+    <h3>3.3 Implicit vs Explicit Type Conversion (Type Casting)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Implicit Conversion (Coercion)</th><th>Explicit Conversion (Type Casting)</th></tr></thead>
+        <tbody>
+          <tr><td>Done By</td><td>Python interpreter automatically</td><td>Programmer using <code>int()</code>, <code>float()</code>, <code>str()</code>, etc.</td></tr>
+          <tr><td>Data Loss</td><td>Never (lower → higher type: <code>bool → int → float → complex</code>)</td><td>Possible (e.g., <code>int(3.9)</code> → <code>3</code>, truncates decimal)</td></tr>
+          <tr><td>Example</td><td><code>5 + 2.5</code> → <code>7.5</code> (float)</td><td><code>int("101", 2)</code> → <code>5</code></td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="callout trap">
-      <span class="callout-title">Exam Trap</span>
-      The <code>else</code> block attached to a loop executes <strong>ONLY if the loop terminates normally</strong> (i.e., <code>break</code> was NEVER executed). If <code>break</code> runs, <code>else</code> is skipped!
+      <span class="callout-title">Type Casting Traps</span>
+      <ul>
+        <li><code>int("3.14")</code> raises <strong><code>ValueError</code></strong>! You must do <code>int(float("3.14"))</code> → <code>3</code>.</li>
+        <li><code>int(True)</code> → <code>1</code>; <code>bool("0")</code> → <code>True</code>; <code>bool(" ")</code> → <code>True</code> (space is a character!); <code>bool("")</code> → <code>False</code>.</li>
+        <li><code>isinstance(True, int)</code> is <strong><code>True</code></strong>, because <code>bool</code> inherits from <code>int</code>!</li>
+      </ul>
     </div>
   </section>
 
   <!-- MODULE 4 -->
   <section class="module" id="m4">
-    <span class="module-tag">Module 04 • Core</span>
-    <h2>4. Strings &amp; String Manipulation</h2>
-    <p>Strings are <strong>immutable sequences</strong> of Unicode characters. Positive indexing starts at <code>0</code> (left to right); negative indexing starts at <code>-1</code> (right to left).</p>
+    <span class="module-tag">Chapter 04 • Operators &amp; Precedence</span>
+    <h2>4. Operators, Bitwise Math &amp; Precedence</h2>
 
-    <h3>4.1 String Slicing: <code>s[start : stop : step]</code></h3>
-<pre><code>s = "PYTHON"
-print(s[1:4])      # 'YTH' (stop index 4 is excluded)
-print(s[::-1])     # 'NOHTYP' (reverses string)
-print(s[2:100])    # 'THON' (slicing NEVER raises IndexError!)
-print(s[4:1:-1])   # 'OHT'</code></pre>
+    <h3>4.1 Complete Operator Deep Dive</h3>
+    <ul>
+      <li><strong>Arithmetic:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> (true float division), <code>//</code> (floor division), <code>%</code> (modulo), <code>**</code> (power).</li>
+      <li><strong>Negative Floor Division &amp; Modulo Formula (100% Exam Guaranteed):</strong>
+        <br>Formula: <code>a // b = floor(a / b)</code> and <code>a % b = a - (a // b) * b</code> (sign of remainder ALWAYS matches sign of divisor <code>b</code>).
+        <ul>
+          <li><code>-7 // 2</code> = <code>floor(-3.5)</code> = <strong><code>-4</code></strong> | <code>-7 % 2</code> = <code>-7 - (-4)*2</code> = <strong><code>1</code></strong></li>
+          <li><code>7 // -2</code> = <code>floor(-3.5)</code> = <strong><code>-4</code></strong> | <code>7 % -2</code> = <code>7 - (-4)*(-2)</code> = <strong><code>-1</code></strong></li>
+          <li><code>-7 // -2</code> = <code>floor(3.5)</code> = <strong><code>3</code></strong> | <code>-7 % -2</code> = <code>-7 - (3)*(-2)</code> = <strong><code>-1</code></strong></li>
+        </ul>
+      </li>
+      <li><strong>Bitwise Operators (work ONLY on integers):</strong>
+        <ul>
+          <li><code>&amp;</code> (AND), <code>|</code> (OR), <code>^</code> (XOR: 1 if bits differ), <code>~</code> (NOT: <code>~x = -(x+1)</code>).</li>
+          <li><code>x &lt;&lt; n</code> (Left Shift) = <code>x * (2 ** n)</code>. Example: <code>5 &lt;&lt; 2</code> = <code>5 * 4</code> = <code>20</code>.</li>
+          <li><code>x &gt;&gt; n</code> (Right Shift) = <code>x // (2 ** n)</code>. Example: <code>20 &gt;&gt; 2</code> = <code>20 // 4</code> = <code>5</code>.</li>
+        </ul>
+      </li>
+      <li><strong>Walrus Operator (<code>:=</code>, Python 3.8+):</strong> Assignment expression that assigns and returns a value in one step: <code>if (n := len(arr)) &gt; 5: print(n)</code>.</li>
+      <li><strong>No <code>++</code> or <code>--</code> in Python!</strong> Writing <code>++x</code> is parsed as <code>+(+x)</code> (unary plus twice, does NOT increment!). Use <code>x += 1</code>.</li>
+    </ul>
 
-    <h3>4.2 Most Important String Methods for BPSC</h3>
+    <h3>4.2 Comparison: <code>is</code> vs <code>==</code></h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Method</th><th>Behavior &amp; Example</th><th>Key Distinction</th></tr></thead>
+        <thead><tr><th>Operator</th><th>Name</th><th>What it Compares</th><th>Example</th></tr></thead>
         <tbody>
-          <tr><td><code>find(sub)</code> vs <code>index(sub)</code></td><td><code>"abc".find("z")</code> → <code>-1</code><br><code>"abc".index("z")</code> → <code>ValueError</code></td><td><code>find()</code> returns <code>-1</code>; <code>index()</code> raises error.</td></tr>
-          <tr><td><code>split(sep)</code></td><td><code>"a,b,c".split(",")</code> → <code>['a','b','c']</code></td><td>Always returns a <strong>list</strong>.</td></tr>
-          <tr><td><code>partition(sep)</code></td><td><code>"a-b-c".partition("-")</code> → <code>('a','-','b-c')</code></td><td>Always returns a <strong>3-element tuple</strong>.</td></tr>
-          <tr><td><code>join(iterable)</code></td><td><code>"-".join(['a','b'])</code> → <code>"a-b"</code></td><td>All elements in iterable must be strings.</td></tr>
-          <tr><td><code>strip()</code></td><td>Removes leading &amp; trailing whitespace/chars.</td><td><code>lstrip()</code> (left), <code>rstrip()</code> (right).</td></tr>
-          <tr><td><code>title()</code> vs <code>capitalize()</code></td><td><code>"hello world".title()</code> → <code>"Hello World"</code><br><code>"hello world".capitalize()</code> → <code>"Hello world"</code></td><td><code>title()</code> caps every word; <code>capitalize()</code> only first char.</td></tr>
+          <tr><td><code>==</code></td><td>Equality Operator</td><td><strong>Values (contents)</strong> of two objects</td><td><code>[1,2] == [1,2]</code> → <code>True</code></td></tr>
+          <tr><td><code>is</code></td><td>Identity Operator</td><td><strong>Memory addresses (<code>id()</code>)</strong> of two objects</td><td><code>[1,2] is [1,2]</code> → <code>False</code> (two separate lists in memory)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.3 Master Operator Precedence Table (PEMDAS+ Complete)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rank</th><th>Operators</th><th>Description</th><th>Associativity</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>()</code></td><td>Parentheses</td><td>Left → Right</td></tr>
+          <tr><td>2</td><td><code>x[i]</code>, <code>x[i:j]</code>, <code>f()</code>, <code>x.attr</code></td><td>Subscription, slicing, call, attribute</td><td>Left → Right</td></tr>
+          <tr><td>3</td><td><code>**</code></td><td>Exponentiation</td><td><strong>Right → Left</strong></td></tr>
+          <tr><td>4</td><td><code>+x</code>, <code>-x</code>, <code>~x</code></td><td>Unary plus, minus, bitwise NOT</td><td>Right → Left</td></tr>
+          <tr><td>5</td><td><code>*</code>, <code>@</code>, <code>/</code>, <code>//</code>, <code>%</code></td><td>Multiply, matrix mult, divide, floor, mod</td><td>Left → Right</td></tr>
+          <tr><td>6</td><td><code>+</code>, <code>-</code></td><td>Addition, subtraction</td><td>Left → Right</td></tr>
+          <tr><td>7</td><td><code>&lt;&lt;</code>, <code>&gt;&gt;</code></td><td>Bitwise shifts</td><td>Left → Right</td></tr>
+          <tr><td>8</td><td><code>&amp;</code></td><td>Bitwise AND</td><td>Left → Right</td></tr>
+          <tr><td>9</td><td><code>^</code></td><td>Bitwise XOR</td><td>Left → Right</td></tr>
+          <tr><td>10</td><td><code>|</code></td><td>Bitwise OR</td><td>Left → Right</td></tr>
+          <tr><td>11</td><td><code>==, !=, &lt;, &lt;=, &gt;, &gt;=, is, is not, in, not in</code></td><td>Comparisons, identity, membership</td><td>Chained (Left → Right)</td></tr>
+          <tr><td>12</td><td><code>not</code></td><td>Logical NOT</td><td>Right → Left</td></tr>
+          <tr><td>13</td><td><code>and</code></td><td>Logical AND</td><td>Left → Right</td></tr>
+          <tr><td>14</td><td><code>or</code></td><td>Logical OR</td><td>Left → Right</td></tr>
+          <tr><td>15</td><td><code>if-else</code></td><td>Conditional ternary expression</td><td>Right → Left</td></tr>
+          <tr><td>16</td><td><code>lambda</code></td><td>Lambda expression</td><td>N/A</td></tr>
+          <tr><td>17</td><td><code>:=</code></td><td>Walrus assignment expression</td><td>Right → Left</td></tr>
         </tbody>
       </table>
     </div>
@@ -618,393 +644,754 @@ print(s[4:1:-1])   # 'OHT'</code></pre>
 
   <!-- MODULE 5 -->
   <section class="module" id="m5">
-    <span class="module-tag">Module 05 • Core</span>
-    <h2>5. Core Data Structures (List, Tuple, Set, Dictionary)</h2>
+    <span class="module-tag">Chapter 05 • Control Flow</span>
+    <h2>5. Control Flow, Loops &amp; Structural Pattern Matching</h2>
+    <p>Python uses <strong>indentation</strong> (whitespace) instead of curly braces <code>{}</code> to define code blocks. Mixing tabs and spaces raises <code>TabError</code>; wrong indentation raises <code>IndentationError</code>.</p>
 
-    <h3>5.1 Master Comparison Table</h3>
+    <h3>5.1 Selection Statements</h3>
+    <ul>
+      <li><strong><code>if / elif / else</code>:</strong> Only the first truthy branch executes.</li>
+      <li><strong>Ternary Operator:</strong> <code>val_if_true if condition else val_if_false</code>.</li>
+      <li><strong>Chained Comparisons:</strong> <code>1 &lt; x &lt; 10</code> is equivalent to <code>(1 &lt; x) and (x &lt; 10)</code>. Trap: <code>(1 &lt; 2) == True</code> is <code>True</code>, but <code>1 &lt; 2 == True</code> means <code>(1 &lt; 2) and (2 == True)</code> → <strong><code>False</code></strong>!</li>
+      <li><strong><code>match-case</code> (Python 3.10+):</strong> Python's structural pattern matching (like switch-case, with <strong>no fall-through</strong> and <code>case _:</code> as default).</li>
+    </ul>
+
+    <h3>5.2 Comparison: <code>break</code> vs <code>continue</code> vs <code>pass</code></h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Feature</th><th>List <code>[]</code></th><th>Tuple <code>()</code></th><th>Set <code>{1,2}</code></th><th>Dictionary <code>{k:v}</code></th></tr></thead>
+        <thead><tr><th>Statement</th><th>Purpose</th><th>Where Allowed?</th><th>Effect on Loop's <code>else</code> Block</th></tr></thead>
         <tbody>
-          <tr><td><strong>Ordered</strong></td><td>Yes</td><td>Yes</td><td>No</td><td>Yes (Python 3.7+)</td></tr>
-          <tr><td><strong>Mutable</strong></td><td>Yes</td><td>No</td><td>Yes (elements immutable)</td><td>Yes (keys immutable)</td></tr>
-          <tr><td><strong>Duplicates</strong></td><td>Allowed</td><td>Allowed</td><td>Not Allowed</td><td>Keys: No; Values: Yes</td></tr>
-          <tr><td><strong>Indexing/Slicing</strong></td><td>Yes</td><td>Yes</td><td>No</td><td>By Key only (no slicing)</td></tr>
-          <tr><td><strong>Empty Creation</strong></td><td><code>[]</code> or <code>list()</code></td><td><code>()</code> or <code>tuple()</code></td><td><code>set()</code> (NOT <code>{}</code>!)</td><td><code>{}</code> or <code>dict()</code></td></tr>
+          <tr><td><code>break</code></td><td>Immediately terminates the innermost enclosing loop</td><td>Only inside loops</td><td><strong>Skips</strong> the <code>else</code> block</td></tr>
+          <tr><td><code>continue</code></td><td>Skips remaining code in current iteration; jumps to next iteration</td><td>Only inside loops</td><td><code>else</code> block still executes when loop ends</td></tr>
+          <tr><td><code>pass</code></td><td>Null / Do-nothing placeholder statement</td><td>Anywhere (loops, <code>if</code>, <code>def</code>, <code>class</code>)</td><td>No effect</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3>5.2 List Essentials &amp; Traps</h3>
-<pre><code>L = [1, 2]
-L.append([3, 4])   # [1, 2, [3, 4]]  (adds 1 element)
-L.extend([5, 6])   # [1, 2, [3, 4], 5, 6] (adds multiple elements)
-
-# sort() vs sorted()
-a = [3, 1, 2]
-b = a.sort()       # Modifies 'a' in-place, returns None! (b is None)
-c = sorted(a)      # Returns a NEW sorted list, original unchanged
-
-# List Comprehension
-squares = [x*x for x in range(1, 6) if x % 2 == 0]  # [4, 16]</code></pre>
-    <div class="callout trap">
-      <span class="callout-title">Aliasing vs Shallow Copy vs Deep Copy</span>
-      <ul>
-        <li><strong>Aliasing (<code>b = a</code>):</strong> Both point to the exact same list. Changing <code>b</code> changes <code>a</code>.</li>
-        <li><strong>Shallow Copy (<code>b = a.copy()</code> or <code>a[:]</code>):</strong> New outer list, but inner nested lists are still shared!</li>
-        <li><strong>Deep Copy (<code>copy.deepcopy(a)</code>):</strong> Completely independent copy of outer and all nested objects.</li>
-      </ul>
-    </div>
-
-    <h3>5.3 Tuple, Set &amp; Dictionary Traps</h3>
+    <h3>5.3 Essential Loop Utilities</h3>
     <ul>
-      <li><strong>Single-element Tuple:</strong> <code>t = (5)</code> is an <code>int</code>! You MUST write <code>t = (5,)</code>.</li>
-      <li><strong>Mutable element inside Tuple:</strong> <code>t = (1, [2, 3]); t[1].append(4)</code> is <strong>VALID</strong>! The tuple itself didn't change its reference; the list inside mutated.</li>
-      <li><strong>Set Removal:</strong> <code>s.remove(x)</code> raises <code>KeyError</code> if <code>x</code> is missing; <code>s.discard(x)</code> does NOT raise an error.</li>
-      <li><strong>Dictionary <code>get()</code>:</strong> <code>d['missing']</code> raises <code>KeyError</code>; <code>d.get('missing', 0)</code> safely returns <code>0</code> (default <code>None</code>).</li>
-      <li><strong>Dictionary Key Rule:</strong> Keys must be <strong>hashable (immutable)</strong>. A <code>tuple</code> of ints <code>(1, 2)</code> can be a key, but a <code>list</code> <code>[1, 2]</code> raises <code>TypeError: unhashable type: 'list'</code>.</li>
+      <li><code>enumerate(iterable, start=0)</code>: Yields <code>(index, element)</code> tuples.</li>
+      <li><code>zip(a, b)</code>: Pairs elements from multiple iterables; stops at the <strong>shortest</strong> iterable!</li>
+      <li><strong>No <code>do-while</code> loop in Python!</strong> Emulated using <code>while True: ... if cond: break</code>.</li>
     </ul>
   </section>
+""")
 
+# MODULES 6 to 10
+html_parts.append(r"""
   <!-- MODULE 6 -->
   <section class="module" id="m6">
-    <span class="module-tag">Module 06 • Intermediate</span>
-    <h2>6. Functions, Scope, Recursion &amp; Modules</h2>
+    <span class="module-tag">Chapter 06 • Strings</span>
+    <h2>6. Strings, Slicing, Encoding &amp; Formatting</h2>
+    <p>Strings are <strong>immutable sequences of Unicode characters</strong>. Python has <strong>no separate <code>char</code> data type</strong> — a single character is simply a string of length 1. ASCII/Unicode conversion: <code>ord('A') == 65</code>, <code>ord('a') == 97</code>, <code>ord('0') == 48</code>, <code>chr(65) == 'A'</code>.</p>
 
-    <h3>6.1 Function Arguments &amp; Order</h3>
-    <p>Strict parameter order in definition: <code>def func(positional, default=val, *args, **kwargs):</code></p>
-    <ul>
-      <li><code>*args</code> collects extra positional arguments as a <strong>tuple</strong>.</li>
-      <li><code>**kwargs</code> collects extra keyword arguments as a <strong>dictionary</strong>.</li>
-    </ul>
-    <div class="callout trap">
-      <span class="callout-title">Classic Trap: Mutable Default Argument</span>
-<pre><code>def add_item(x, lst=[]):
-    lst.append(x)
-    return lst
-print(add_item(1))  # [1]
-print(add_item(2))  # [1, 2]  &lt;-- Default list is created ONCE at definition time!</code></pre>
-    </div>
+    <h3>6.1 String Slicing Rules &amp; Edge Cases</h3>
+<pre><code>s = "COMPUTER"
+# Positive index:  0:C  1:O  2:M  3:P  4:U  5:T  6:E  7:R
+# Negative index: -8:C -7:O -6:M -5:P -4:U -3:T -2:E -1:R
+print(s[1:5])       # 'OMPU'
+print(s[::2])       # 'CMUE'  (every 2nd char)
+print(s[::-1])      # 'RETUPMOC' (reverse)
+print(s[-2:-6:-1])  # 'ETUP'
+print(s[5:2])       # '' (empty! start &gt; stop with positive step)
+print(s[2:5:-1])    # '' (empty! start &lt; stop with negative step)</code></pre>
 
-    <h3>6.2 Scope &amp; LEGB Rule</h3>
-    <p>Python resolves variable names in order: <strong>L</strong>ocal → <strong>E</strong>nclosing → <strong>G</strong>lobal → <strong>B</strong>uilt-in.</p>
-    <ul>
-      <li>Use <code>global x</code> inside a function to modify a module-level variable.</li>
-      <li>Use <code>nonlocal x</code> inside a nested function to modify an enclosing function's variable.</li>
-    </ul>
-
-    <h3>6.3 Lambda, <code>map()</code>, <code>filter()</code>, <code>reduce()</code></h3>
-<pre><code>from functools import reduce
-nums = [1, 2, 3, 4]
-print(list(map(lambda x: x*2, nums)))        # [2, 4, 6, 8]
-print(list(filter(lambda x: x%2==0, nums)))  # [2, 4]
-print(reduce(lambda a, b: a+b, nums))        # 10</code></pre>
-
-    <h3>6.4 <code>random</code> Module (Guaranteed NCERT / BPSC Question!)</h3>
+    <h3>6.2 Crucial String Method Comparisons</h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Function</th><th>Range / Output</th><th>Inclusive / Exclusive?</th></tr></thead>
+        <thead><tr><th>Pair</th><th>Difference</th><th>Example</th></tr></thead>
         <tbody>
-          <tr><td><code>random.random()</code></td><td>Float in <code>[0.0, 1.0)</code></td><td>0.0 inclusive, 1.0 exclusive</td></tr>
-          <tr><td><code>random.randint(a, b)</code></td><td>Integer in <code>[a, b]</code></td><td><strong>BOTH a and b are INCLUSIVE!</strong></td></tr>
-          <tr><td><code>random.randrange(a, b, step)</code></td><td>Integer in <code>[a, b)</code></td><td><code>a</code> inclusive, <code>b</code> <strong>EXCLUSIVE</strong></td></tr>
+          <tr><td><code>find()</code> vs <code>index()</code></td><td>Both return lowest index of substring. If absent: <code>find()</code> → <code>-1</code>; <code>index()</code> → <code>ValueError</code>.</td><td><code>"abc".find("x")</code> → <code>-1</code><br><code>"abc".index("x")</code> → Error</td></tr>
+          <tr><td><code>split()</code> vs <code>partition()</code></td><td><code>split()</code> returns a <strong>list</strong> (drops separator); <code>partition()</code> splits once and returns a <strong>3-tuple</strong> (keeps separator).</td><td><code>"a-b-c".split("-")</code> → <code>['a','b','c']</code><br><code>"a-b-c".partition("-")</code> → <code>('a','-','b-c')</code></td></tr>
+          <tr><td><code>title()</code> vs <code>capitalize()</code></td><td><code>title()</code> capitalizes first letter of EVERY word; <code>capitalize()</code> only first letter of string (lowercases rest).</td><td><code>"hi python".title()</code> → <code>"Hi Python"</code><br><code>"hi PYTHON".capitalize()</code> → <code>"Hi python"</code></td></tr>
+          <tr><td><code>isdigit()</code> vs <code>isnumeric()</code> vs <code>isdecimal()</code></td><td><code>isdecimal()</code>: strict 0–9 digits; <code>isdigit()</code>: includes superscripts (²); <code>isnumeric()</code>: includes fractions (½) &amp; Roman numerals.</td><td><code>"²".isdigit()</code> → <code>True</code><br><code>"²".isdecimal()</code> → <code>False</code></td></tr>
+          <tr><td><code>strip()</code> vs <code>lstrip()</code> vs <code>rstrip()</code></td><td>Removes specified characters (default whitespace) from both ends / left end / right end.</td><td><code>"xxBPSCxx".strip("x")</code> → <code>"BPSC"</code></td></tr>
         </tbody>
       </table>
     </div>
+    <p><strong>String Formatting:</strong> (1) <code>%</code> formatting: <code>"%.2f" % 3.14159</code> → <code>'3.14'</code>; (2) <code>.format()</code>: <code>"{1} {0}".format("B", "A")</code> → <code>'A B'</code>; (3) <strong>f-strings (Python 3.6+, fastest)</strong>: <code>f"{val:.2f}"</code>. Raw strings <code>r"C:\new\test"</code> ignore escape sequences like <code>\n</code>.</p>
   </section>
 
   <!-- MODULE 7 -->
   <section class="module" id="m7">
-    <span class="module-tag">Module 07 • Intermediate</span>
-    <h2>7. File Handling (Text, Binary &amp; CSV)</h2>
+    <span class="module-tag">Chapter 07 • Lists</span>
+    <h2>7. Lists, Comprehensions, Copying &amp; Complexity</h2>
+    <p>A <strong>List</strong> is an ordered, mutable, heterogeneous, dynamic array of object references. Internally implemented as a dynamic C pointer array (over-allocates memory so <code>append()</code> is amortized $O(1)$).</p>
 
-    <h3>7.1 File Opening Modes</h3>
+    <h3>7.1 List Methods Comparison (High-Yield Exam Table)</h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Mode</th><th>Meaning</th><th>If File Exists</th><th>If File Doesn't Exist</th></tr></thead>
+        <thead><tr><th>Method / Statement</th><th>Action</th><th>Return Value</th><th>Time Complexity</th></tr></thead>
         <tbody>
-          <tr><td><code>'r'</code></td><td>Read (default)</td><td>Opens at start</td><td>Raises <code>FileNotFoundError</code></td></tr>
-          <tr><td><code>'w'</code></td><td>Write</td><td><strong>Truncates (erases)</strong> content</td><td>Creates new file</td></tr>
-          <tr><td><code>'a'</code></td><td>Append</td><td>Pointer at end (preserves data)</td><td>Creates new file</td></tr>
-          <tr><td><code>'x'</code></td><td>Exclusive creation</td><td>Raises <code>FileExistsError</code></td><td>Creates new file</td></tr>
-          <tr><td><code>'r+'</code></td><td>Read &amp; Write</td><td>Opens at start (no truncate)</td><td>Raises <code>FileNotFoundError</code></td></tr>
-          <tr><td><code>'w+'</code></td><td>Write &amp; Read</td><td>Truncates content</td><td>Creates new file</td></tr>
+          <tr><td><code>L.append(x)</code></td><td>Adds <code>x</code> as a single element at the end</td><td><code>None</code></td><td>O(1)</td></tr>
+          <tr><td><code>L.extend(iter)</code></td><td>Unpacks iterable and appends each element</td><td><code>None</code></td><td>O(k)</td></tr>
+          <tr><td><code>L.insert(i, x)</code></td><td>Inserts <code>x</code> at index <code>i</code> (shifts right)</td><td><code>None</code></td><td>O(n)</td></tr>
+          <tr><td><code>L.remove(x)</code></td><td>Removes <strong>first occurrence</strong> of value <code>x</code> (<code>ValueError</code> if absent)</td><td><code>None</code></td><td>O(n)</td></tr>
+          <tr><td><code>L.pop(i=-1)</code></td><td>Removes &amp; returns element at index <code>i</code> (default last)</td><td><strong>Removed element</strong></td><td>O(1) end / O(n) middle</td></tr>
+          <tr><td><code>del L[i]</code> / <code>del L[a:b]</code></td><td>Statement (not method); deletes index, slice, or whole variable</td><td>N/A</td><td>O(n)</td></tr>
+          <tr><td><code>L.clear()</code></td><td>Removes all elements (list becomes <code>[]</code>)</td><td><code>None</code></td><td>O(1)</td></tr>
+          <tr><td><code>L.sort(reverse=False, key=None)</code></td><td>Sorts list <strong>in-place</strong> using Timsort</td><td><strong><code>None</code></strong></td><td>O(n log n)</td></tr>
+          <tr><td><code>sorted(iterable)</code></td><td>Built-in function; works on ANY iterable; original unchanged</td><td><strong>New sorted list</strong></td><td>O(n log n)</td></tr>
+          <tr><td><code>L.reverse()</code></td><td>Reverses list in-place</td><td><code>None</code></td><td>O(n)</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Add <code>'b'</code> for binary mode (e.g., <code>'rb'</code>, <code>'wb'</code>).</p>
 
-    <h3>7.2 Reading Methods &amp; File Pointer</h3>
-    <ul>
-      <li><code>f.read(n)</code>: Reads <code>n</code> characters (or entire file if <code>n</code> omitted) → returns <code>str</code>.</li>
-      <li><code>f.readline()</code>: Reads a single line including <code>\n</code> → returns <code>str</code>.</li>
-      <li><code>f.readlines()</code>: Reads all lines → returns a <strong><code>list</code> of strings</strong>.</li>
-      <li><code>f.tell()</code>: Returns current byte position of file pointer.</li>
-      <li><code>f.seek(offset, whence)</code>: Moves pointer. <code>whence</code>: <code>0</code> (start, default), <code>1</code> (current), <code>2</code> (end). Note: In text mode, only <code>whence=0</code> is allowed for non-zero offsets!</li>
-    </ul>
+    <h3>7.2 Aliasing vs Shallow Copy vs Deep Copy</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Syntax</th><th>Outer List Shared?</th><th>Nested Inner Lists Shared?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Aliasing</strong></td><td><code>b = a</code></td><td>Yes (<code>a is b</code> → True)</td><td>Yes</td></tr>
+          <tr><td><strong>Shallow Copy</strong></td><td><code>b = a.copy()</code> or <code>a[:]</code> or <code>list(a)</code> or <code>copy.copy(a)</code></td><td>No (<code>a is b</code> → False)</td><td><strong>Yes!</strong> (<code>a[0] is b[0]</code> → True)</td></tr>
+          <tr><td><strong>Deep Copy</strong></td><td><code>import copy; b = copy.deepcopy(a)</code></td><td>No</td><td><strong>No!</strong> Completely independent</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-    <h3>7.3 Binary Files (<code>pickle</code>) &amp; CSV Files (<code>csv</code>)</h3>
-<pre><code>import pickle, csv
-
-# Pickling (Serialization) &amp; Unpickling (Deserialization)
-with open("data.dat", "wb") as f:
-    pickle.dump({"name": "Shivam", "score": 95}, f)
-
-with open("data.dat", "rb") as f:
-    obj = pickle.load(f)   # Raises EOFError when file ends
-
-# CSV Writing (newline='' prevents blank rows on Windows)
-with open("marks.csv", "w", newline="") as f:
-    writer = csv.writer(f)
-    writer.writerow(["Name", "Marks"])
-    writer.writerow(["Amit", 88])</code></pre>
+    <div class="callout trap">
+      <span class="callout-title">2D List Creation Trap!</span>
+      <code>grid = [[0]*3]*3; grid[0][0] = 1</code> changes <strong>ALL 3 rows</strong> to <code>[[1,0,0], [1,0,0], [1,0,0]]</code> because <code>* 3</code> copies the SAME inner list reference 3 times! Correct way: <code>grid = [[0]*3 for _ in range(3)]</code>.
+    </div>
   </section>
 
   <!-- MODULE 8 -->
   <section class="module" id="m8">
-    <span class="module-tag">Module 08 • Intermediate</span>
-    <h2>8. Exception Handling</h2>
-    <p><strong>Syntax Errors</strong> occur before execution (parsing time). <strong>Exceptions</strong> occur during runtime.</p>
-<pre><code>try:
-    x = int("10") / 2
-except ZeroDivisionError:
-    print("Cannot divide by zero")
-except (ValueError, TypeError) as e:
-    print("Error:", e)
-else:
-    print("Runs ONLY if no exception occurred!")
-finally:
-    print("ALWAYS runs (even if return/exception happens)!")</code></pre>
+    <span class="module-tag">Chapter 08 • Tuple, Set, Dict</span>
+    <h2>8. Tuples, Sets &amp; Dictionaries (Deep Internals)</h2>
+
+    <h3>8.1 Master Comparison: List vs Tuple vs Set vs Dictionary</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Property</th><th>List</th><th>Tuple</th><th>Set</th><th>Dictionary</th></tr></thead>
+        <tbody>
+          <tr><td>Syntax</td><td><code>[1, 2]</code></td><td><code>(1, 2)</code> or <code>1, 2</code></td><td><code>{1, 2}</code></td><td><code>{'a': 1}</code></td></tr>
+          <tr><td>Empty Literal</td><td><code>[]</code></td><td><code>()</code></td><td><strong><code>set()</code></strong> (NOT <code>{}</code>)</td><td><code>{}</code></td></tr>
+          <tr><td>Ordered</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes (insertion order, 3.7+)</td></tr>
+          <tr><td>Mutable</td><td>Yes</td><td><strong>No</strong></td><td>Yes (elements immutable)</td><td>Yes (keys immutable)</td></tr>
+          <tr><td>Duplicates</td><td>Allowed</td><td>Allowed</td><td><strong>Not Allowed</strong></td><td>Keys: No | Values: Yes</td></tr>
+          <tr><td>Indexing / Slicing</td><td>Yes</td><td>Yes</td><td>No</td><td>Key lookup only (no slicing)</td></tr>
+          <tr><td>Lookup Time (<code>in</code>)</td><td>O(n)</td><td>O(n)</td><td><strong>O(1) avg (Hash Table)</strong></td><td><strong>O(1) avg (Hash Table)</strong></td></tr>
+          <tr><td>Can be Dict Key?</td><td>No</td><td>Yes (if all elements hashable)</td><td>No (use <code>frozenset</code>)</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>8.2 Tuples — Packing, Unpacking &amp; Traps</h3>
+<pre><code>t = 10, 20, 30          # Tuple Packing (parentheses are optional!)
+a, *b, c = (1, 2, 3, 4) # Extended Unpacking: a=1, b=[2, 3] (list!), c=4
+single = (5,)           # Comma makes the tuple, NOT parentheses!
+# Tuple has ONLY 2 methods: count() and index().</code></pre>
+
+    <h3>8.3 Sets &amp; Mathematical Operations</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Operation</th><th>Operator</th><th>Method</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Union</td><td><code>A | B</code></td><td><code>A.union(B)</code></td><td>All elements in A or B</td></tr>
+          <tr><td>Intersection</td><td><code>A &amp; B</code></td><td><code>A.intersection(B)</code></td><td>Elements common to both A and B</td></tr>
+          <tr><td>Difference</td><td><code>A - B</code></td><td><code>A.difference(B)</code></td><td>Elements in A but NOT in B</td></tr>
+          <tr><td>Symmetric Difference</td><td><code>A ^ B</code></td><td><code>A.symmetric_difference(B)</code></td><td>Elements in A or B, but NOT both</td></tr>
+          <tr><td>Subset / Superset</td><td><code>A &lt;= B</code> / <code>A &gt;= B</code></td><td><code>issubset()</code> / <code>issuperset()</code></td><td>Returns <code>True</code> or <code>False</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong><code>remove(x)</code> vs <code>discard(x)</code> vs <code>pop()</code>:</strong> <code>remove(x)</code> raises <code>KeyError</code> if missing; <code>discard(x)</code> silently ignores if missing; <code>pop()</code> removes and returns an arbitrary element (raises <code>KeyError</code> if set is empty).</p>
+
+    <h3>8.4 Dictionaries — Hash Table Rules &amp; Key Methods</h3>
     <ul>
-      <li><code>raise ValueError("Invalid age")</code>: Manually triggers an exception.</li>
-      <li><code>assert x &gt; 0, "Must be positive"</code>: Raises <code>AssertionError</code> if condition is False.</li>
+      <li><strong>Hashability Rule:</strong> Keys must be immutable &amp; hashable. <code>(1, 2)</code> ✅ valid key; <code>(1, [2])</code> ❌ <code>TypeError: unhashable type: 'list'</code>!</li>
+      <li><strong>Equality Collision:</strong> <code>{1: 'a', True: 'b', 1.0: 'c'}</code> evaluates to <strong><code>{1: 'c'}</code></strong> (length 1) because <code>1 == True == 1.0</code> and <code>hash(1) == hash(True) == hash(1.0)</code>!</li>
+      <li><strong>Methods:</strong> <code>d.get(k, default)</code> (safe lookup), <code>d.setdefault(k, val)</code> (inserts if missing, returns value), <code>d.keys()</code>, <code>d.values()</code>, <code>d.items()</code> (dynamic view objects), <code>d.pop(k)</code> (removes key &amp; returns value), <code>d.popitem()</code> (removes &amp; returns <strong>last inserted</strong> <code>(k, v)</code> pair in Python 3.7+ LIFO order!), <code>d.update(d2)</code>, <code>dict.fromkeys(keys, val)</code>.</li>
+      <li><strong>Merge Operators (Python 3.9+):</strong> <code>d3 = d1 | d2</code> (creates merged dict); <code>d1 |= d2</code> (updates in-place).</li>
     </ul>
   </section>
 
   <!-- MODULE 9 -->
   <section class="module" id="m9">
-    <span class="module-tag">Module 09 • Advance</span>
-    <h2>9. Object-Oriented Programming (OOP) in Python</h2>
+    <span class="module-tag">Chapter 09 • Functions &amp; Modules</span>
+    <h2>9. Functions, Scope (LEGB), Recursion, Lambda &amp; Modules</h2>
+
+    <h3>9.1 Parameter Passing: Call by Object Reference (Call by Sharing)</h3>
+    <p>Python is NEITHER pure Call-by-Value NOR pure Call-by-Reference — it uses <strong>Call by Object Reference</strong>:</p>
     <ul>
-      <li><strong><code>__init__(self, ...)</code>:</strong> Constructor (initializer) called automatically when an object is created.</li>
-      <li><strong><code>self</code>:</strong> Reference to the current instance (like <code>this</code> in C++/Java, but passed explicitly).</li>
-      <li><strong>Encapsulation &amp; Access Specifiers:</strong>
-        <ul>
-          <li><code>var</code>: Public</li>
-          <li><code>_var</code>: Protected (convention only)</li>
-          <li><code>__var</code>: Private (uses <strong>Name Mangling</strong> → internally stored as <code>_ClassName__var</code>)</li>
-        </ul>
-      </li>
-      <li><strong>Inheritance &amp; MRO:</strong> Python supports Multiple Inheritance. Method lookup follows <strong>MRO (Method Resolution Order)</strong> using the <strong>C3 Linearization</strong> algorithm (check via <code>ClassName.__mro__</code>).</li>
-      <li><strong>Polymorphism:</strong> Python does <strong>not</strong> support traditional method overloading (last definition overwrites previous ones); instead it uses default arguments / <code>*args</code>, Method Overriding, Duck Typing, and Operator Overloading via dunder methods (<code>__add__</code>, <code>__str__</code>, <code>__len__</code>).</li>
+      <li>Passing an <strong>immutable</strong> object (<code>int</code>, <code>str</code>, <code>tuple</code>): reassigning inside function does NOT affect caller.</li>
+      <li>Passing a <strong>mutable</strong> object (<code>list</code>, <code>dict</code>): mutating it in-place (<code>L.append(5)</code>) <strong>DOES</strong> affect caller, whereas reassigning (<code>L = [9, 9]</code>) does NOT!</li>
     </ul>
-<pre><code>class Student:
-    school = "BPSC High"        # Class variable (shared)
-    def __init__(self, name):
-        self.name = name        # Instance variable
-        self.__secret = 42      # Private (mangled to _Student__secret)
 
-    @classmethod
-    def get_school(cls): return cls.school
+    <h3>9.2 Argument Types &amp; Strict Order</h3>
+    <p>Order in function definition: <code>def f(pos_only, /, standard, default=1, *args, kw_only, **kwargs):</code></p>
+    <ul>
+      <li>Non-default argument CANNOT follow default argument: <code>def f(a=1, b):</code> → <strong><code>SyntaxError</code></strong>!</li>
+      <li><code>*args</code> → <strong>tuple</strong> of extra positional args. <code>**kwargs</code> → <strong>dict</strong> of extra keyword args.</li>
+      <li>Every function without an explicit <code>return</code> returns <strong><code>None</code></strong>. Returning multiple values <code>return a, b</code> packs them into a <strong>tuple</strong>.</li>
+    </ul>
 
-    @staticmethod
-    def is_valid(marks): return 0 &lt;= marks &lt;= 100</code></pre>
+    <h3>9.3 Scope Resolution (LEGB) &amp; <code>UnboundLocalError</code> Trap</h3>
+    <p>Lookup order: <strong>L</strong>ocal → <strong>E</strong>nclosing → <strong>G</strong>lobal → <strong>B</strong>uilt-in.</p>
+<pre><code>x = 10
+def f():
+    # print(x)  # Would raise UnboundLocalError because x is assigned below!
+    x = 20      # Creates a NEW local variable x
+f()
+print(x)        # Still 10! Use 'global x' inside f() to modify global x.</code></pre>
+
+    <h3>9.4 Recursion &amp; Functional Programming</h3>
+    <ul>
+      <li><strong>Default Recursion Limit:</strong> <code>1000</code> (check via <code>sys.getrecursionlimit()</code>; exceeding raises <code>RecursionError</code>).</li>
+      <li><strong>Lambda Function:</strong> Anonymous single-expression function: <code>lambda a, b: a + b</code> (cannot contain statements like <code>return</code>, <code>if</code> blocks, or loops, though ternary <code>a if a&gt;b else b</code> is allowed).</li>
+      <li><code>map(func, iter)</code> returns a lazy map iterator; <code>filter(func, iter)</code> keeps items where <code>func(x)</code> is truthy; <code>functools.reduce(func, iter)</code> cumulatively reduces to a single value.</li>
+    </ul>
+
+    <h3>9.5 Standard Library Modules (High-Yield NCERT / BPSC)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Module</th><th>Must-Know Functions &amp; Behavior</th></tr></thead>
+        <tbody>
+          <tr><td><code>math</code></td><td><code>ceil(4.1)→5</code>, <code>floor(4.9)→4</code>, <code>floor(-4.1)→-5</code>, <code>fabs(-5)→5.0</code> (always float!), <code>sqrt(16)→4.0</code> (float), <code>pow(2,3)→8.0</code> (float), <code>factorial(5)→120</code>, <code>gcd(12,18)→6</code>, <code>pi</code>, <code>e</code>.</td></tr>
+          <tr><td><code>random</code></td><td><code>random()</code> → <code>[0.0, 1.0)</code>; <strong><code>randint(a, b)</code> → <code>[a, b]</code> (BOTH INCLUSIVE!)</strong>; <strong><code>randrange(a, b, step)</code> → <code>[a, b)</code> (b EXCLUSIVE!)</strong>; <code>choice(seq)</code>; <code>shuffle(list)</code> (in-place, returns None).</td></tr>
+          <tr><td><code>statistics</code></td><td><code>mean()</code>, <code>median()</code>, <code>mode()</code>.</td></tr>
+          <tr><td><code>sys / os</code></td><td><code>sys.argv</code> (CLI args list), <code>sys.getsizeof()</code>, <code>os.getcwd()</code>, <code>os.listdir()</code>, <code>os.remove()</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong><code>__name__ == "__main__"</code>:</strong> When a file is run directly, <code>__name__</code> is <code>"__main__"</code>. When imported as a module, <code>__name__</code> is the module's filename.</p>
   </section>
 
   <!-- MODULE 10 -->
   <section class="module" id="m10">
-    <span class="module-tag">Module 10 • Advance</span>
-    <h2>10. Data Structures &amp; Algorithms in Python</h2>
+    <span class="module-tag">Chapter 10 • File Handling</span>
+    <h2>10. File Handling (Text, Binary &amp; CSV)</h2>
 
-    <h3>10.1 Stack (LIFO) &amp; Queue (FIFO)</h3>
-    <ul>
-      <li><strong>Stack using List:</strong> Push → <code>stack.append(x)</code> $O(1)$; Pop → <code>stack.pop()</code> $O(1)$; Peek → <code>stack[-1]</code>.</li>
-      <li><strong>Queue using <code>collections.deque</code>:</strong> Enqueue → <code>q.append(x)</code> $O(1)$; Dequeue → <code>q.popleft()</code> $O(1)$. (Using <code>list.pop(0)</code> is $O(n)$ — slow!).</li>
-    </ul>
-
-    <h3>10.2 Searching &amp; Sorting Complexities (Must Memorize!)</h3>
+    <h3>10.1 Comparison: Text vs Binary vs CSV Files</h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Algorithm</th><th>Best Case</th><th>Average Case</th><th>Worst Case</th><th>Space</th></tr></thead>
+        <thead><tr><th>Feature</th><th>Text File (<code>.txt</code>)</th><th>Binary File (<code>.dat</code>, <code>.bin</code>)</th><th>CSV File (<code>.csv</code>)</th></tr></thead>
         <tbody>
-          <tr><td>Linear Search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
-          <tr><td>Binary Search (sorted only)</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td></tr>
-          <tr><td>Bubble Sort (optimized)</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
-          <tr><td>Selection Sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
-          <tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
-          <tr><td>Python's built-in <strong>Timsort</strong></td><td>O(n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td></tr>
+          <tr><td>Format</td><td>Human-readable ASCII/Unicode chars</td><td>Raw bytes (0s and 1s), not human-readable</td><td>Tabular text separated by delimiter (default <code>,</code>)</td></tr>
+          <tr><td>EOL Translation</td><td>Yes (<code>\n</code> ↔ <code>\r\n</code> on Windows)</td><td>No EOL translation (faster &amp; compact)</td><td>Use <code>newline=''</code> to avoid blank lines</td></tr>
+          <tr><td>Module Used</td><td>Built-in <code>open()</code></td><td><code>pickle</code> (<code>dump()</code>, <code>load()</code>)</td><td><code>csv</code> (<code>reader()</code>, <code>writer()</code>, <code>DictReader</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>10.2 Complete File Modes Reference Table</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mode</th><th>Operations</th><th>File Exists</th><th>File Missing</th><th>Initial Pointer</th></tr></thead>
+        <tbody>
+          <tr><td><code>'r'</code> / <code>'rb'</code></td><td>Read only (default)</td><td>Opens normally</td><td><code>FileNotFoundError</code></td><td>Beginning (0)</td></tr>
+          <tr><td><code>'w'</code> / <code>'wb'</code></td><td>Write only</td><td><strong>Truncates (erases all!)</strong></td><td>Creates new file</td><td>Beginning (0)</td></tr>
+          <tr><td><code>'a'</code> / <code>'ab'</code></td><td>Append only</td><td>Preserves data</td><td>Creates new file</td><td><strong>End of file</strong></td></tr>
+          <tr><td><code>'x'</code> / <code>'xb'</code></td><td>Exclusive create</td><td><strong><code>FileExistsError</code></strong></td><td>Creates new file</td><td>Beginning (0)</td></tr>
+          <tr><td><code>'r+'</code></td><td>Read + Write</td><td>Preserves data</td><td><code>FileNotFoundError</code></td><td>Beginning (0)</td></tr>
+          <tr><td><code>'w+'</code></td><td>Write + Read</td><td><strong>Truncates (erases all!)</strong></td><td>Creates new file</td><td>Beginning (0)</td></tr>
+          <tr><td><code>'a+'</code></td><td>Append + Read</td><td>Preserves data</td><td>Creates new file</td><td><strong>End of file</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>10.3 Reading, Writing &amp; Random Access</h3>
+    <ul>
+      <li><code>f.read(n)</code> → <code>str</code> of <code>n</code> chars (whole file if omitted). <code>f.readline()</code> → 1 line as <code>str</code> (includes <code>\n</code>). <code>f.readlines()</code> → <strong><code>list</code> of strings</strong>.</li>
+      <li><code>f.write(s)</code> → writes string <code>s</code>, returns number of characters written. <code>f.writelines(list_of_strs)</code> → writes list of strings (does NOT add <code>\n</code> automatically!).</li>
+      <li><code>f.tell()</code> → current byte position (int). <code>f.seek(offset, whence=0)</code> → moves pointer (<code>0</code>=start, <code>1</code>=current, <code>2</code>=end). <strong>Trap:</strong> In text mode, non-zero offsets with <code>whence=1</code> or <code>2</code> raise <code>io.UnsupportedOperation</code>!</li>
+      <li><strong><code>with open(...) as f:</code></strong> Uses a Context Manager — automatically closes the file even if an exception occurs!</li>
+      <li><strong><code>pickle</code>:</strong> <code>pickle.dump(obj, f)</code> serializes (pickles); <code>pickle.load(f)</code> deserializes (unpickles) and raises <strong><code>EOFError</code></strong> at end of file.</li>
+    </ul>
+  </section>
+""")
+
+# MODULES 11 to 16
+html_parts.append(r"""
+  <!-- MODULE 11 -->
+  <section class="module" id="m11">
+    <span class="module-tag">Chapter 11 • Exceptions</span>
+    <h2>11. Exception Handling &amp; Built-in Error Hierarchy</h2>
+    <p>All standard exceptions inherit from <code>BaseException</code> → <code>Exception</code> (note: <code>KeyboardInterrupt</code> and <code>SystemExit</code> inherit directly from <code>BaseException</code>, NOT <code>Exception</code>).</p>
+
+    <h3>11.1 Most Tested Built-in Exceptions</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Exception</th><th>When It Occurs</th></tr></thead>
+        <tbody>
+          <tr><td><code>SyntaxError</code> / <code>IndentationError</code></td><td>Invalid Python grammar / improper indentation (caught BEFORE runtime)</td></tr>
+          <tr><td><code>NameError</code></td><td>Using an undefined variable or function name</td></tr>
+          <tr><td><code>TypeError</code></td><td>Operation on incompatible types (e.g., <code>"5" + 2</code>)</td></tr>
+          <tr><td><code>ValueError</code></td><td>Right type, invalid value (e.g., <code>int("abc")</code>, <code>math.sqrt(-1)</code>)</td></tr>
+          <tr><td><code>IndexError</code></td><td>Sequence index out of range (e.g., <code>[1,2][5]</code>)</td></tr>
+          <tr><td><code>KeyError</code></td><td>Accessing a non-existent dictionary key</td></tr>
+          <tr><td><code>AttributeError</code></td><td>Accessing a non-existent attribute/method (e.g., <code>(1,2).append(3)</code>)</td></tr>
+          <tr><td><code>ZeroDivisionError</code></td><td>Division or modulo by zero (<code>10 / 0</code>, <code>10 % 0</code>)</td></tr>
+          <tr><td><code>EOFError</code></td><td><code>input()</code> or <code>pickle.load()</code> hits end-of-file with no data</td></tr>
+          <tr><td><code>ImportError</code> / <code>ModuleNotFoundError</code></td><td>Importing a missing module or missing name from module</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Execution Order:</strong> <code>try</code> → (if error) matching <code>except</code> → (if NO error) <code>else</code> → (ALWAYS, even after <code>return</code>!) <code>finally</code>. Specific <code>except</code> blocks must come BEFORE generic <code>except Exception:</code>.</p>
+  </section>
+
+  <!-- MODULE 12 -->
+  <section class="module" id="m12">
+    <span class="module-tag">Chapter 12 • OOP</span>
+    <h2>12. Object-Oriented Programming (OOP) in Python</h2>
+    <p>Four Pillars of OOP: <strong>Encapsulation</strong> (bundling data + methods, access control), <strong>Abstraction</strong> (hiding implementation via <code>abc.ABC</code> &amp; <code>@abstractmethod</code>), <strong>Inheritance</strong> (code reuse), and <strong>Polymorphism</strong> (same interface, different behavior).</p>
+
+    <h3>12.1 Instance vs Class vs Static Methods (Exam Favorite!)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Method Type</th><th>Decorator</th><th>First Parameter</th><th>Can Access Instance State?</th><th>Can Access Class State?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Instance Method</strong></td><td>None</td><td><code>self</code></td><td>Yes</td><td>Yes (via <code>self.__class__</code>)</td></tr>
+          <tr><td><strong>Class Method</strong></td><td><code>@classmethod</code></td><td><code>cls</code></td><td>No</td><td>Yes</td></tr>
+          <tr><td><strong>Static Method</strong></td><td><code>@staticmethod</code></td><td>None</td><td>No</td><td>No (utility function inside class)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>12.2 Constructors, Destructors, Access Control &amp; MRO</h3>
+    <ul>
+      <li><code>__new__(cls)</code> creates &amp; returns the object; <code>__init__(self)</code> initializes it (must return <code>None</code>!). <code>__del__(self)</code> is the destructor called during garbage collection.</li>
+      <li><strong>Access Specifiers:</strong> <code>x</code> (Public), <code>_x</code> (Protected convention), <code>__x</code> (Private — <strong>Name Mangled</strong> to <code>_ClassName__x</code>; NOT truly inaccessible!).</li>
+      <li><strong>Inheritance Types:</strong> Single, Multilevel, Multiple, Hierarchical, Hybrid. Use <code>super()</code> to call parent class methods. Check relationships via <code>isinstance(obj, Cls)</code> and <code>issubclass(Sub, Sup)</code>.</li>
+      <li><strong>MRO (Method Resolution Order):</strong> Resolves the Diamond Problem in Multiple Inheritance using the <strong>C3 Linearization</strong> algorithm (inspect via <code>Cls.mro()</code> or <code>Cls.__mro__</code>).</li>
+      <li><strong>Polymorphism:</strong> Python does <strong>not</strong> support compile-time method overloading (later method overwrites earlier one). It supports <strong>Method Overriding</strong>, <strong>Duck Typing</strong> ("if it walks like a duck..."), and <strong>Operator Overloading</strong> via dunder methods (<code>__add__</code> for <code>+</code>, <code>__eq__</code> for <code>==</code>, <code>__str__</code> for <code>print()</code>, <code>__len__</code> for <code>len()</code>).</li>
+    </ul>
+  </section>
+
+  <!-- MODULE 13 -->
+  <section class="module" id="m13">
+    <span class="module-tag">Chapter 13 • DSA in Python</span>
+    <h2>13. Data Structures &amp; Algorithms (NCERT Class 12 CS Core)</h2>
+
+    <h3>13.1 Stack (LIFO) vs Queue (FIFO)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Stack (LIFO)</th><th>Queue (FIFO)</th></tr></thead>
+        <tbody>
+          <tr><td>Principle</td><td>Last In, First Out (insertion &amp; deletion at <strong>TOP</strong>)</td><td>First In, First Out (insert at <strong>REAR</strong>, delete at <strong>FRONT</strong>)</td></tr>
+          <tr><td>Operations</td><td><code>push</code> (<code>L.append(x)</code>), <code>pop</code> (<code>L.pop()</code>), <code>peek</code> (<code>L[-1]</code>)</td><td><code>enqueue</code> (<code>dq.append(x)</code>), <code>dequeue</code> (<code>dq.popleft()</code>)</td></tr>
+          <tr><td>Exceptions</td><td>Overflow (full), Underflow (pop from empty)</td><td>Overflow (full), Underflow (dequeue from empty)</td></tr>
+          <tr><td>Applications</td><td>Function call stack, Undo/Redo, Infix→Postfix, DFS, Backtracking</td><td>CPU scheduling, Print spooler, BFS, Keyboard buffer</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>13.2 Polish Notation (Infix, Prefix, Postfix)</h3>
+    <ul>
+      <li><strong>Infix:</strong> Operator between operands (<code>A + B * C</code>).</li>
+      <li><strong>Prefix (Polish):</strong> Operator before operands (<code>+ A * B C</code>).</li>
+      <li><strong>Postfix (Reverse Polish):</strong> Operator after operands (<code>A B C * +</code>) — evaluated in a single left-to-right scan using a <strong>Stack</strong> without needing parentheses!</li>
+    </ul>
+
+    <h3>13.3 Searching &amp; Sorting Master Complexity Table</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Algorithm</th><th>Best Case</th><th>Average Case</th><th>Worst Case</th><th>Space</th><th>Stable?</th></tr></thead>
+        <tbody>
+          <tr><td>Linear Search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td><td>N/A</td></tr>
+          <tr><td>Binary Search (requires sorted data)</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1) iter / O(log n) rec</td><td>N/A</td></tr>
+          <tr><td>Bubble Sort (with swapped flag)</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td></tr>
+          <tr><td>Selection Sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>No</td></tr>
+          <tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td></tr>
+          <tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Yes</td></tr>
+          <tr><td>Quick Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>No</td></tr>
+          <tr><td><strong>Timsort</strong> (Python built-in)</td><td><strong>O(n)</strong></td><td><strong>O(n log n)</strong></td><td><strong>O(n log n)</strong></td><td>O(n)</td><td><strong>Yes</strong></td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- MODULE 11 -->
-  <section class="module" id="m11">
-    <span class="module-tag">Module 11 • Advance / NCERT IP</span>
-    <h2>11. Pandas, NumPy &amp; Python-MySQL Connectivity</h2>
+  <!-- MODULE 14 -->
+  <section class="module" id="m14">
+    <span class="module-tag">Chapter 14 • Data Science Stack (NCERT IP)</span>
+    <h2>14. NumPy, Pandas &amp; Matplotlib</h2>
 
-    <h3>11.1 Pandas (Series &amp; DataFrame)</h3>
+    <h3>14.1 NumPy Array vs Python List</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Python <code>list</code></th><th>NumPy <code>ndarray</code></th></tr></thead>
+        <tbody>
+          <tr><td>Data Types</td><td>Heterogeneous (mixed types)</td><td><strong>Homogeneous</strong> (single fixed dtype)</td></tr>
+          <tr><td>Memory &amp; Speed</td><td>Non-contiguous pointers (slower)</td><td>Contiguous C memory block (10x–50x faster)</td></tr>
+          <tr><td>Vectorized Math</td><td><code>[1,2]*2 → [1,2,1,2]</code> (repeats)</td><td><code>np.array([1,2])*2 → array([2,4])</code> (element-wise!)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Key NumPy attributes: <code>arr.ndim</code> (dimensions), <code>arr.shape</code> (tuple), <code>arr.size</code> (total elements), <code>arr.dtype</code>. Creation: <code>np.zeros((2,3))</code>, <code>np.ones()</code>, <code>np.arange(0,10,2)</code>, <code>np.linspace(0,1,5)</code> (5 evenly spaced numbers, endpoint inclusive!).</p>
+
+    <h3>14.2 Pandas: Series vs DataFrame &amp; <code>loc</code> vs <code>iloc</code></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Pandas <code>Series</code></th><th>Pandas <code>DataFrame</code></th></tr></thead>
+        <tbody>
+          <tr><td>Dimensions</td><td>1D labeled array</td><td>2D labeled tabular structure (rows + columns)</td></tr>
+          <tr><td>Homogeneity</td><td>Homogeneous</td><td>Heterogeneous (different columns can have different types)</td></tr>
+          <tr><td>Size Mutability</td><td><strong>Size-Immutable</strong> (Value-Mutable)</td><td><strong>Size-Mutable</strong> &amp; Value-Mutable</td></tr>
+        </tbody>
+      </table>
+    </div>
     <ul>
-      <li><strong><code>Series</code>:</strong> 1D labeled array (homogeneous data, size-immutable, value-mutable).</li>
-      <li><strong><code>DataFrame</code>:</strong> 2D labeled tabular structure (heterogeneous columns, size-mutable, value-mutable).</li>
-      <li><strong><code>loc[]</code> vs <code>iloc[]</code> (Huge Exam Favorite!):</strong>
+      <li><strong><code>df.loc[row_label, col_label]</code>:</strong> Label-based indexing; <strong>STOP LABEL IS INCLUSIVE!</strong> (<code>df.loc[0:2]</code> returns 3 rows: 0, 1, 2).</li>
+      <li><strong><code>df.iloc[row_pos, col_pos]</code>:</strong> Integer position-based indexing; <strong>STOP POSITION IS EXCLUSIVE!</strong> (<code>df.iloc[0:2]</code> returns 2 rows: 0, 1).</li>
+      <li><strong><code>axis=0</code> vs <code>axis=1</code>:</strong> <code>axis=0</code> operates down rows (column-wise, default); <code>axis=1</code> operates across columns (row-wise).</li>
+      <li><strong>Missing Data (<code>NaN</code>):</strong> <code>df.isna()</code>, <code>df.dropna()</code>, <code>df.fillna(0)</code>. I/O: <code>pd.read_csv()</code>, <code>df.to_csv("out.csv", index=False)</code>.</li>
+      <li><strong>Matplotlib (<code>import matplotlib.pyplot as plt</code>):</strong> <code>plt.plot()</code> (line), <code>plt.bar()</code> (vertical bar), <code>plt.barh()</code> (horizontal bar), <code>plt.hist()</code> (histogram — continuous frequency), <code>plt.scatter()</code>, <code>plt.pie()</code>, <code>plt.xlabel()</code>, <code>plt.title()</code>, <code>plt.legend()</code>, <code>plt.savefig("chart.png")</code>, <code>plt.show()</code>.</li>
+    </ul>
+  </section>
+
+  <!-- MODULE 15 -->
+  <section class="module" id="m15">
+    <span class="module-tag">Chapter 15 • Database Connectivity</span>
+    <h2>15. Python–MySQL Connectivity</h2>
+    <p>Standard <strong>DB-API 2.0</strong> interface using <code>mysql.connector</code> (or <code>pymysql</code> / <code>sqlite3</code>).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fetch Method</th><th>Return Value</th><th>If No More Rows</th></tr></thead>
+        <tbody>
+          <tr><td><code>cursor.fetchone()</code></td><td>Single record as a <strong>tuple</strong></td><td>Returns <code>None</code></td></tr>
+          <tr><td><code>cursor.fetchmany(n)</code></td><td><strong>List of at most <code>n</code> tuples</strong></td><td>Returns <code>[]</code> (empty list)</td></tr>
+          <tr><td><code>cursor.fetchall()</code></td><td><strong>List of all remaining tuples</strong></td><td>Returns <code>[]</code> (empty list)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong><code>con.commit()</code>:</strong> Mandatory after DML commands (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>) to permanently persist changes.</li>
+      <li><strong><code>con.rollback()</code>:</strong> Reverts uncommitted transactions on error.</li>
+      <li><strong><code>cursor.rowcount</code>:</strong> Returns number of rows fetched or affected by the last <code>execute()</code>.</li>
+      <li><strong>Parameterized Queries:</strong> Use <code>%s</code> placeholders (<code>cur.execute("SELECT * FROM emp WHERE id=%s", (101,))</code>) to prevent <strong>SQL Injection</strong>!</li>
+    </ul>
+  </section>
+
+  <!-- MODULE 16 -->
+  <section class="module" id="m16">
+    <span class="module-tag">Chapter 16 • Advanced Python</span>
+    <h2>16. Iterators, Generators, Decorators, Context Managers &amp; Regex</h2>
+
+    <h3>16.1 Comparison: Iterator vs Generator</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Iterator</th><th>Generator</th></tr></thead>
+        <tbody>
+          <tr><td>Implementation</td><td>Class implementing <code>__iter__()</code> and <code>__next__()</code></td><td>Function using <strong><code>yield</code></strong> or expression <code>(x*x for x in range(5))</code></td></tr>
+          <tr><td>Memory Usage</td><td>Depends on underlying collection</td><td><strong>O(1) lazy evaluation</strong> (produces one item at a time)</td></tr>
+          <tr><td>Exhaustion</td><td>Raises <code>StopIteration</code></td><td>Raises <code>StopIteration</code> automatically when function ends</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>16.2 Decorators &amp; Regular Expressions (<code>re</code>)</h3>
+    <ul>
+      <li><strong>Decorator:</strong> Higher-order function that wraps another function to add behavior (logging, timing, auth) using <code>@decorator_name</code> syntax.</li>
+      <li><strong>Regex (<code>import re</code>):</strong>
         <ul>
-          <li><code>df.loc[0:2]</code> → <strong>Label-based</strong>; <strong>END label IS INCLUSIVE</strong> (returns rows 0, 1, 2).</li>
-          <li><code>df.iloc[0:2]</code> → <strong>Integer position-based</strong>; <strong>END index is EXCLUSIVE</strong> (returns rows 0, 1).</li>
+          <li><code>re.match(pat, s)</code>: Checks for match <strong>ONLY at the beginning</strong> of string.</li>
+          <li><code>re.search(pat, s)</code>: Scans entire string, returns <strong>first match object</strong> (or <code>None</code>).</li>
+          <li><code>re.findall(pat, s)</code>: Returns a <strong>list of all</strong> non-overlapping matches.</li>
+          <li><code>re.sub(pat, repl, s)</code>: Replaces matches with <code>repl</code>.</li>
+          <li><strong>Metacharacters:</strong> <code>.</code> (any char except <code>\n</code>), <code>^</code> (start), <code>$</code> (end), <code>*</code> (0 or more), <code>+</code> (1 or more), <code>?</code> (0 or 1), <code>\d</code> (digit 0–9), <code>\w</code> (alphanumeric + <code>_</code>), <code>\s</code> (whitespace).</li>
         </ul>
       </li>
-      <li><strong>Useful Methods:</strong> <code>df.head(5)</code>, <code>df.tail(5)</code>, <code>df.shape</code>, <code>df.dropna()</code>, <code>df.fillna(0)</code>, <code>pd.read_csv("f.csv")</code>.</li>
-    </ul>
-
-    <h3>11.2 Python-MySQL Connectivity (5 Standard Steps)</h3>
-<pre><code>import mysql.connector
-con = mysql.connector.connect(host="localhost", user="root", passwd="123", database="school")
-cur = con.cursor()
-cur.execute("SELECT * FROM student")
-rows = cur.fetchall()       # Returns list of tuples (fetchone() -&gt; 1 tuple, fetchmany(n) -&gt; n tuples)
-print("Rows:", cur.rowcount)
-con.commit()                # Required after INSERT / UPDATE / DELETE!
-con.close()</code></pre>
-  </section>
-
-  <!-- MODULE 12 -->
-  <section class="module" id="m12">
-    <span class="module-tag">Module 12 • Advance</span>
-    <h2>12. Iterators, Generators, Decorators &amp; Regex</h2>
-    <ul>
-      <li><strong>Iterator:</strong> Object implementing <code>__iter__()</code> and <code>__next__()</code>. Raises <code>StopIteration</code> when exhausted.</li>
-      <li><strong>Generator:</strong> Function using <code>yield</code> instead of <code>return</code>. Produces values lazily (memory efficient for large datasets).</li>
-      <li><strong>Decorator:</strong> Function that takes another function and extends its behavior without modifying it (uses <code>@decorator_name</code>).</li>
-      <li><strong>Regular Expressions (<code>re</code>):</strong>
-        <ul>
-          <li><code>re.match(pat, s)</code>: Matches ONLY at the <strong>beginning</strong> of string.</li>
-          <li><code>re.search(pat, s)</code>: Searches anywhere in string (returns first match).</li>
-          <li><code>re.findall(pat, s)</code>: Returns a list of all non-overlapping matches.</li>
-        </ul>
-      </li>
     </ul>
   </section>
+""")
 
-  <!-- CHEAT SHEET -->
-  <section class="module" id="cheatsheet">
-    <span class="module-tag">Quick Revision</span>
-    <h2>Last-Minute BPSC Exam Cheat Sheet</h2>
-    <ul>
-      <li><code>type(10/2)</code> is <code>float</code>; <code>type(10//2)</code> is <code>int</code>.</li>
-      <li><code>True == 1</code> and <code>False == 0</code>, so <code>True + True == 2</code> and <code>{1: 'a', True: 'b'}</code> has length <strong>1</strong> (<code>{1: 'b'}</code>)!</li>
-      <li><code>bool("False")</code> is <code>True</code> (non-empty string!).</li>
-      <li><code>[1, 2] * 2</code> → <code>[1, 2, 1, 2]</code>; <code>(5,)</code> is tuple, <code>(5)</code> is int.</li>
-      <li><code>{}</code> is an empty <code>dict</code>; <code>set()</code> is an empty <code>set</code>.</li>
-      <li><code>print()</code> always returns <code>None</code>. <code>list.sort()</code> always returns <code>None</code>.</li>
-      <li>Python's built-in <code>sort()</code> uses <strong>Timsort</strong> (hybrid of Merge Sort + Insertion Sort).</li>
-      <li><code>pickle.dump()</code> writes binary; <code>pickle.load()</code> reads binary.</li>
-      <li>Default recursion limit in Python is <strong>1000</strong> (<code>sys.getrecursionlimit()</code>).</li>
-    </ul>
+# MODULE 17 & 18: OUTPUT TRAPS + 50 GOLDEN FACTS
+html_parts.append(r"""
+  <!-- MODULE 17 -->
+  <section class="module" id="output-traps">
+    <span class="module-tag">Chapter 17 • Output Tracing</span>
+    <h2>17. Top 20 Guaranteed Output-Tracing Traps</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Tricky Python Snippet</th><th>Exact Output</th><th>Why?</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>print(2 ** 3 ** 2)</code></td><td><code>512</code></td><td><code>**</code> is Right-to-Left: <code>2 ** (3 ** 2)</code></td></tr>
+          <tr><td>2</td><td><code>print(-7 // 2, -7 % 2)</code></td><td><code>-4 1</code></td><td>Floor goes to <code>-∞</code>; remainder takes sign of divisor</td></tr>
+          <tr><td>3</td><td><code>print(0.1 + 0.2 == 0.3)</code></td><td><code>False</code></td><td>IEEE 754 binary float precision error</td></tr>
+          <tr><td>4</td><td><code>print(round(2.5), round(3.5))</code></td><td><code>2 4</code></td><td>Banker's rounding (round half to nearest EVEN)</td></tr>
+          <tr><td>5</td><td><code>print(bool("False"), bool([0]))</code></td><td><code>True True</code></td><td>Non-empty string &amp; non-empty list are truthy</td></tr>
+          <tr><td>6</td><td><code>print(0 or 5 and 7)</code></td><td><code>7</code></td><td><code>and</code> &gt; <code>or</code>: <code>5 and 7 → 7</code>; <code>0 or 7 → 7</code></td></tr>
+          <tr><td>7</td><td><code>print(1 &lt; 2 == True)</code></td><td><code>False</code></td><td>Chained as <code>(1 &lt; 2) and (2 == True)</code> → False</td></tr>
+          <tr><td>8</td><td><code>print(~5, ~(-5))</code></td><td><code>-6 4</code></td><td>Bitwise NOT <code>~x = -(x + 1)</code></td></tr>
+          <tr><td>9</td><td><code>print(type((5)), type((5,)))</code></td><td><code>&lt;class 'int'&gt; &lt;class 'tuple'&gt;</code></td><td>Comma creates single-element tuple</td></tr>
+          <tr><td>10</td><td><code>print(len({1:'a', True:'b', 1.0:'c'}))</code></td><td><code>1</code></td><td><code>1 == True == 1.0</code> collide to same dict key</td></tr>
+          <tr><td>11</td><td><code>a=[3,1,2]; print(a.sort())</code></td><td><code>None</code></td><td><code>list.sort()</code> sorts in-place and returns <code>None</code></td></tr>
+          <tr><td>12</td><td><code>print("abc" * -2)</code></td><td><code>''</code> (empty)</td><td>Negative repetition of string/list yields empty</td></tr>
+          <tr><td>13</td><td><code>t=(1,[2]); t[1].append(3); print(t)</code></td><td><code>(1, [2, 3])</code></td><td>Mutable list inside immutable tuple CAN mutate</td></tr>
+          <tr><td>14</td><td><code>a=[1,2]; b=a; b+=[3]; print(a)</code></td><td><code>[1, 2, 3]</code></td><td><code>+=</code> mutates list in-place (aliasing!)</td></tr>
+          <tr><td>15</td><td><code>a=[1,2]; b=a; b=b+[3]; print(a)</code></td><td><code>[1, 2]</code></td><td><code>b = b + [3]</code> creates a NEW list for <code>b</code></td></tr>
+          <tr><td>16</td><td><code>print("hello"[10:20])</code></td><td><code>''</code></td><td>Slicing out of range never raises <code>IndexError</code></td></tr>
+          <tr><td>17</td><td><code>def f(x, L=[]): L.append(x); return L</code><br><code>f(1); print(f(2))</code></td><td><code>[1, 2]</code></td><td>Mutable default list persists across calls!</td></tr>
+          <tr><td>18</td><td><code>for i in range(3): pass</code><br><code>else: print("Done")</code></td><td><code>Done</code></td><td>Loop finished without <code>break</code></td></tr>
+          <tr><td>19</td><td><code>print(print("Hi"))</code></td><td><code>Hi</code> then <code>None</code></td><td>Inner <code>print</code> outputs Hi and returns <code>None</code></td></tr>
+          <tr><td>20</td><td><code>print("1" + "2" * 3)</code></td><td><code>1222</code></td><td><code>*</code> has higher precedence than <code>+</code></td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
-  <!-- INTERACTIVE MCQS -->
+  <!-- MODULE 18 -->
+  <section class="module" id="facts-sheet">
+    <span class="module-tag">Chapter 18 • Rapid-Fire Facts</span>
+    <h2>18. 50 Golden Teaching-Exam Facts (One-Liners)</h2>
+    <ol>
+      <li>Python was created by <strong>Guido van Rossum</strong> (released Feb 1991, CWI Netherlands).</li>
+      <li>Python is a successor to the <strong>ABC</strong> language; default implementation is <strong>CPython</strong>.</li>
+      <li>Python compiles source (<code>.py</code>) to bytecode (<code>.pyc</code>), executed by the <strong>PVM</strong>.</li>
+      <li>Python 3 has <strong>35 keywords</strong>; only <code>True</code>, <code>False</code>, <code>None</code> are capitalized.</li>
+      <li><code>PEP 8</code> is Python's style guide; <code>PEP 20</code> is the Zen of Python (<code>import this</code>).</li>
+      <li>Python uses <strong>Reference Counting + Cyclic Garbage Collector</strong> for memory management.</li>
+      <li>Small integers from <strong>-5 to 256</strong> are pre-cached (interned) in CPython.</li>
+      <li><code>input()</code> ALWAYS returns a <code>str</code>; <code>print()</code> ALWAYS returns <code>None</code>.</li>
+      <li>Python has <strong>NO <code>char</code> data type</strong>, <strong>NO <code>switch</code></strong> (uses <code>match-case</code> in 3.10+), <strong>NO <code>do-while</code></strong>, and <strong>NO <code>++</code>/<code>--</code></strong>.</li>
+      <li><code>bool</code> is a subclass of <code>int</code> (<code>True == 1</code>, <code>False == 0</code>).</li>
+      <li>Immutable types: <code>int, float, complex, bool, str, tuple, frozenset, bytes, NoneType</code>.</li>
+      <li>Mutable types: <code>list, dict, set, bytearray</code>.</li>
+      <li><code>/</code> always returns <code>float</code>; <code>//</code> rounds down toward negative infinity.</li>
+      <li><code>**</code> is the ONLY binary arithmetic operator with <strong>Right-to-Left associativity</strong>.</li>
+      <li><code>~x</code> always equals <code>-(x + 1)</code>.</li>
+      <li><code>==</code> checks value equality; <code>is</code> checks memory identity (<code>id()</code>).</li>
+      <li><code>round()</code> in Python 3 uses <strong>Banker's Rounding</strong> (round half to even).</li>
+      <li><code>ord('A') = 65</code>, <code>ord('a') = 97</code>, <code>ord('0') = 48</code>.</li>
+      <li><code>str.find()</code> returns <code>-1</code> if not found; <code>str.index()</code> raises <code>ValueError</code>.</li>
+      <li><code>str.split()</code> returns a <code>list</code>; <code>str.partition()</code> returns a 3-element <code>tuple</code>.</li>
+      <li><code>list.append(x)</code> adds 1 element; <code>list.extend(iter)</code> unpacks and adds multiple elements.</li>
+      <li><code>list.sort()</code> modifies in-place and returns <code>None</code>; <code>sorted()</code> returns a new sorted list.</li>
+      <li>Python's built-in sort algorithm is <strong>Timsort</strong> (Merge + Insertion sort, $O(n \log n)$ worst case, stable).</li>
+      <li><code>{}</code> creates an empty <code>dict</code>; <code>set()</code> creates an empty <code>set</code>.</li>
+      <li>Dictionary preserves insertion order since <strong>Python 3.7</strong> (officially in spec).</li>
+      <li>Dictionary keys and Set elements must be <strong>hashable (immutable)</strong>.</li>
+      <li><code>set.discard(x)</code> never raises error; <code>set.remove(x)</code> raises <code>KeyError</code> if absent.</li>
+      <li><code>d.popitem()</code> removes the last inserted key-value pair (LIFO) in Python 3.7+.</li>
+      <li><code>*args</code> packs positional args into a <code>tuple</code>; <code>**kwargs</code> packs keyword args into a <code>dict</code>.</li>
+      <li>Python scope resolution follows the <strong>LEGB</strong> rule (Local, Enclosing, Global, Built-in).</li>
+      <li>Default recursion limit in Python is <strong>1000</strong>.</li>
+      <li><code>random.randint(a, b)</code> includes BOTH <code>a</code> and <code>b</code>; <code>randrange(a, b)</code> excludes <code>b</code>.</li>
+      <li><code>math.sqrt()</code>, <code>math.pow()</code>, and <code>math.fabs()</code> ALWAYS return a <code>float</code>.</li>
+      <li>Opening a file in <code>'w'</code> mode erases existing content; <code>'x'</code> raises <code>FileExistsError</code> if it exists.</li>
+      <li><code>f.readlines()</code> returns a <strong>list of strings</strong>; <code>f.readline()</code> returns a single string.</li>
+      <li><code>f.tell()</code> returns pointer position; <code>f.seek()</code> moves the file pointer.</li>
+      <li><code>pickle.dump()</code> writes objects to binary file; <code>pickle.load()</code> reads them (raises <code>EOFError</code> at end).</li>
+      <li><code>finally</code> block ALWAYS executes even if an exception or <code>return</code> occurs.</li>
+      <li><code>else</code> in <code>try-except-else</code> runs ONLY if no exception occurred.</li>
+      <li><code>__init__</code> is the initializer; <code>__new__</code> allocates the object; <code>__del__</code> is the destructor.</li>
+      <li>Private attribute <code>__var</code> in class <code>A</code> is name-mangled to <code>_A__var</code>.</li>
+      <li>Python MRO uses the <strong>C3 Linearization</strong> algorithm.</li>
+      <li>Stack uses <strong>LIFO</strong>; Queue uses <strong>FIFO</strong> (best implemented via <code>collections.deque</code>).</li>
+      <li>Binary Search requires sorted data and has worst-case complexity <strong>$O(\log n)$</strong>.</li>
+      <li>Pandas <code>Series</code> is 1D (size-immutable); <code>DataFrame</code> is 2D (size-mutable).</li>
+      <li><code>df.loc[]</code> is label-based (stop <strong>inclusive</strong>); <code>df.iloc[]</code> is integer-based (stop <strong>exclusive</strong>).</li>
+      <li><code>cursor.fetchall()</code> returns a <strong>list of tuples</strong>; <code>fetchone()</code> returns a single tuple or <code>None</code>.</li>
+      <li><code>con.commit()</code> is mandatory after <code>INSERT/UPDATE/DELETE</code> in Python-MySQL.</li>
+      <li><code>yield</code> turns a function into a lazy <strong>Generator</strong>.</li>
+      <li><code>re.match()</code> matches only at the start of string; <code>re.search()</code> searches anywhere.</li>
+    </ol>
+  </section>
+
+  <!-- MODULE 19: 110 INTERACTIVE MCQS -->
   <section class="module" id="mcqs">
-    <span class="module-tag">Practice Bank</span>
-    <h2>50 High-Yield BPSC TRE Python MCQs</h2>
+    <span class="module-tag">Chapter 19 • Practice Bank</span>
+    <h2>19. 110 High-Yield BPSC TRE &amp; Teaching Exam MCQs</h2>
     <div class="quiz-header">
-      <div class="score-pill" id="scoreDisplay">Score: 0 / 50 (Attempted: 0)</div>
+      <div class="score-pill" id="scoreDisplay">Score: 0 / 110 (Attempted: 0)</div>
       <button class="btn btn-primary" onclick="resetQuiz()">↻ Reset Quiz</button>
     </div>
+    <div class="filter-bar" id="filterBar"></div>
     <div id="mcqContainer"></div>
   </section>
 </main>
+""")
 
+# 110 MCQs Script
+html_parts.append(r"""
 <script>
 const mcqs = [
-  {q:"1. Who developed the Python programming language?", opts:["Dennis Ritchie","Guido van Rossum","James Gosling","Bjarne Stroustrup"], ans:1, tag:"Basics", exp:"Guido van Rossum created Python and released it in 1991."},
-  {q:"2. Which of the following is NOT a valid Python identifier?", opts:["_var1","var_2","2var","Var"], ans:2, tag:"Tokens", exp:"Identifiers cannot start with a digit (2var is invalid)."},
-  {q:"3. How many Python keywords start with a capital letter?", opts:["0","1","3","5"], ans:2, tag:"Tokens", exp:"Only 3 keywords are capitalized: True, False, and None."},
-  {q:"4. What is the output of: print(2 ** 3 ** 2)?", opts:["64","512","36","12"], ans:1, tag:"Operators", exp:"Exponentiation (**) is right-to-left associative: 2 ** (3 ** 2) = 2 ** 9 = 512."},
-  {q:"5. What is the output of: print(-7 // 2)?", opts:["-3","-3.5","-4","3"], ans:2, tag:"Operators", exp:"Floor division (//) rounds down toward negative infinity: floor(-3.5) = -4."},
-  {q:"6. What is the data type of (10 / 2) in Python 3?", opts:["int","float","double","str"], ans:1, tag:"Data Types", exp:"In Python 3, standard division (/) always returns a float (5.0)."},
-  {q:"7. Which of the following data types is IMMUTABLE in Python?", opts:["list","dict","set","tuple"], ans:3, tag:"Data Types", exp:"Tuples are immutable; lists, dicts, and sets are mutable."},
-  {q:"8. What is the output of: print(type({}))?", opts:["<class 'set'>","<class 'dict'>","<class 'tuple'>","<class 'list'>"], ans:1, tag:"Dict/Set", exp:"Empty curly braces {} create an empty dictionary. Use set() for an empty set."},
-  {q:"9. What is the output of: print(bool('False'))?", opts:["False","True","Error","None"], ans:1, tag:"Data Types", exp:"Any non-empty string is truthy, even if its text is 'False'."},
-  {q:"10. What is the output of: print(0 or 5 and 7)?", opts:["0","5","7","True"], ans:2, tag:"Operators", exp:"'and' has higher precedence than 'or'. 5 and 7 -> 7; then 0 or 7 -> 7."},
-  {q:"11. What is the output of: print(~5)?", opts:["-5","-6","5","4"], ans:1, tag:"Bitwise", exp:"Bitwise NOT ~x equals -(x + 1), so ~5 = -(5 + 1) = -6."},
-  {q:"12. What is the output of: print(type((5)))?", opts:["<class 'tuple'>","<class 'int'>","<class 'list'>","Error"], ans:1, tag:"Tuple", exp:"Without a trailing comma, (5) is just an int in parentheses. Use (5,) for a single-element tuple."},
-  {q:"13. What does 'PYTHON'[::-1] return?", opts:["'PYTHON'","'NOHTYP'","'N'","Error"], ans:1, tag:"Strings", exp:"A step of -1 slices the string in reverse order."},
-  {q:"14. What happens if we execute 'hello'[10:20]?", opts:["IndexError","ValueError","'' (empty string)","None"], ans:2, tag:"Strings", exp:"Slicing out of bounds never raises IndexError; it returns an empty string."},
-  {q:"15. Which string method returns -1 when a substring is not found?", opts:["index()","find()","search()","locate()"], ans:1, tag:"Strings", exp:"find() returns -1 if not found, whereas index() raises ValueError."},
-  {q:"16. What does 'a-b-c'.partition('-') return?", opts:["['a', 'b', 'c']","('a', '-', 'b-c')","('a', 'b', 'c')","['a', '-', 'b-c']"], ans:1, tag:"Strings", exp:"partition() splits on the first occurrence and always returns a 3-tuple."},
-  {q:"17. What is the output of: L=[1,2]; L.append([3,4]); print(len(L))?", opts:["2","3","4","Error"], ans:1, tag:"List", exp:"append() adds [3,4] as a single nested element, so length becomes 3."},
-  {q:"18. What is the output of: a=[3,1,2]; print(a.sort())?", opts:["[1, 2, 3]","[3, 1, 2]","None","Error"], ans:2, tag:"List", exp:"list.sort() sorts in-place and returns None."},
-  {q:"19. Which of the following creates a completely independent copy of a nested list?", opts:["b = a","b = a.copy()","b = a[:]","b = copy.deepcopy(a)"], ans:3, tag:"List", exp:"Only copy.deepcopy() recursively copies nested mutable objects."},
-  {q:"20. What is the output of: print(True + True + False)?", opts:["True","2","1","TypeError"], ans:1, tag:"Data Types", exp:"bool is a subclass of int where True=1 and False=0. 1 + 1 + 0 = 2."},
-  {q:"21. What is the length of dictionary d = {1: 'a', True: 'b', 1.0: 'c'}?", opts:["3","2","1","Error"], ans:2, tag:"Dictionary", exp:"1 == True == 1.0 and they have the same hash, so all three map to the same key!"},
-  {q:"22. Which of the following CANNOT be a dictionary key?", opts:["(1, 2)","'abc'","[1, 2]","42"], ans:2, tag:"Dictionary", exp:"Lists are mutable and unhashable, so they cannot be dictionary keys."},
-  {q:"23. Which set method removes an element WITHOUT raising an error if it is absent?", opts:["remove()","discard()","pop()","delete()"], ans:1, tag:"Set", exp:"discard() does nothing if the element is missing; remove() raises KeyError."},
-  {q:"24. When does the 'else' block of a 'for' loop execute?", opts:["Always","Only if break is executed","Only if loop finishes without break","Never"], ans:2, tag:"Loops", exp:"A loop's else block runs only when the loop terminates normally (no break)."},
-  {q:"25. How many times does 'for i in range(5, 1, 1):' execute?", opts:["5","4","1","0"], ans:3, tag:"Loops", exp:"With positive step +1 and start(5) > stop(1), the range is empty (0 iterations)."},
-  {q:"26. What is the type of *args inside a Python function?", opts:["list","tuple","dict","set"], ans:1, tag:"Functions", exp:"*args packs extra positional arguments into a tuple; **kwargs packs keyword arguments into a dict."},
-  {q:"27. What does a Python function return if there is no return statement?", opts:["0","False","None","Error"], ans:2, tag:"Functions", exp:"Every Python function implicitly returns None if no return statement is reached."},
-  {q:"28. What does LEGB stand for in Python scope resolution?", opts:["Local, Enclosing, Global, Built-in","Loop, External, Global, Base","Local, External, General, Built-in","None of these"], ans:0, tag:"Functions", exp:"LEGB stands for Local, Enclosing, Global, Built-in."},
-  {q:"29. Which keyword modifies a variable in an enclosing (non-global) function?", opts:["global","nonlocal","outer","static"], ans:1, tag:"Functions", exp:"nonlocal binds a variable to the nearest enclosing function scope."},
-  {q:"30. What is the range of values returned by random.randint(1, 5)?", opts:["1 to 4","1 to 5 (both inclusive)","0 to 5","2 to 4"], ans:1, tag:"Modules", exp:"randint(a, b) includes BOTH endpoints a and b."},
-  {q:"31. What is the range of values returned by random.randrange(1, 5)?", opts:["1 to 5","1 to 4","0 to 4","2 to 5"], ans:1, tag:"Modules", exp:"randrange(start, stop) excludes stop, so it returns 1, 2, 3, or 4."},
-  {q:"32. Which file mode opens a file for writing and ERASES existing content?", opts:["'r'","'a'","'w'","'x'"], ans:2, tag:"File Handling", exp:"'w' mode truncates (erases) the file if it already exists, or creates a new one."},
-  {q:"33. What does f.readlines() return?", opts:["A single string","A list of strings","A tuple of strings","An integer"], ans:1, tag:"File Handling", exp:"readlines() reads all lines and returns them as a list of strings."},
-  {q:"34. Which method returns the current position of the file pointer?", opts:["seek()","tell()","pos()","cursor()"], ans:1, tag:"File Handling", exp:"tell() returns the current byte offset; seek() moves the pointer."},
-  {q:"35. Which module is used for serialization (pickling) of Python objects to binary files?", opts:["csv","json","pickle","os"], ans:2, tag:"File Handling", exp:"The pickle module provides dump() and load() for binary serialization."},
-  {q:"36. Which block in exception handling ALWAYS executes regardless of an exception?", opts:["try","except","else","finally"], ans:3, tag:"Exceptions", exp:"The finally block always executes, making it ideal for cleanup tasks."},
-  {q:"37. Which exception is raised when accessing a non-existent key in a dictionary?", opts:["IndexError","KeyError","ValueError","NameError"], ans:1, tag:"Exceptions", exp:"Missing dictionary keys raise KeyError; missing list indices raise IndexError."},
-  {q:"38. What is the name of the constructor method in a Python class?", opts:["__new__","__init__","__construct__","__start__"], ans:1, tag:"OOP", exp:"__init__ is the initializer/constructor called automatically after object creation."},
-  {q:"39. How is a private variable __x inside class Demo accessed via name mangling?", opts:["obj.__x","obj._Demo__x","obj.Demo__x","obj._x"], ans:1, tag:"OOP", exp:"Python mangles __x inside class Demo to _Demo__x."},
-  {q:"40. Which algorithm does Python use for Method Resolution Order (MRO)?", opts:["DFS","BFS","C3 Linearization","Dijkstra"], ans:2, tag:"OOP", exp:"Python 3 uses the C3 Linearization algorithm for MRO in multiple inheritance."},
-  {q:"41. Which data structure follows the LIFO (Last In, First Out) principle?", opts:["Queue","Stack","Linked List","Tree"], ans:1, tag:"DSA", exp:"Stack follows LIFO; Queue follows FIFO."},
-  {q:"42. What is the worst-case time complexity of Binary Search?", opts:["O(1)","O(log n)","O(n)","O(n log n)"], ans:1, tag:"DSA", exp:"Binary search halves the search space each step, giving O(log n)."},
-  {q:"43. Which sorting algorithm is used internally by Python's sorted() and list.sort()?", opts:["Quick Sort","Merge Sort","Timsort","Heap Sort"], ans:2, tag:"DSA", exp:"Python uses Timsort (a hybrid of Merge Sort and Insertion Sort) with O(n log n) worst case."},
-  {q:"44. In Pandas, what is the difference between loc[] and iloc[]?", opts:["loc is label-based (end inclusive); iloc is integer-based (end exclusive)","loc is integer-based; iloc is label-based","Both are identical","iloc works only on Series"], ans:0, tag:"Pandas", exp:"loc[] uses labels and includes the stop label; iloc[] uses integer positions and excludes stop."},
-  {q:"45. A Pandas Series is:", opts:["2D labeled array","1D labeled array","3D array","Unlabeled list"], ans:1, tag:"Pandas", exp:"Series is 1D labeled; DataFrame is 2D labeled."},
-  {q:"46. In Python-MySQL connectivity, which method saves INSERT/UPDATE changes permanently?", opts:["save()","execute()","commit()","flush()"], ans:2, tag:"MySQL", exp:"con.commit() is required to permanently save DML changes to the database."},
-  {q:"47. What does cursor.fetchall() return in mysql.connector?", opts:["A dictionary","A list of tuples","A single tuple","A string"], ans:1, tag:"MySQL", exp:"fetchall() returns all remaining rows as a list of tuples."},
-  {q:"48. Which keyword turns a Python function into a Generator?", opts:["return","yield","generate","next"], ans:1, tag:"Advanced", exp:"Using yield turns a function into a generator that produces values lazily."},
-  {q:"49. What is the difference between re.match() and re.search()?", opts:["match() checks only at the beginning; search() checks anywhere","search() checks only at the beginning","Both are identical","match() returns all matches"], ans:0, tag:"Regex", exp:"re.match() anchors at the start of the string; re.search() scans the entire string."},
-  {q:"50. What is the output of: t = (1, [2, 3]); t[1].append(4); print(t)?", opts:["TypeError","(1, [2, 3])","(1, [2, 3, 4])","[1, 2, 3, 4]"], ans:2, tag:"Trap", exp:"The tuple is immutable, so t[1] cannot be reassigned, but the mutable list inside it CAN be modified!"}
+  // Basics & History (1-12)
+  {q:"1. Python was developed by Guido van Rossum in which year?", opts:["1989","1991","1995","2000"], ans:1, tag:"Basics", exp:"Python was conceived in late 1989 and first released on February 20, 1991."},
+  {q:"2. Python was designed as a successor to which programming language?", opts:["C","Pascal","ABC","FORTRAN"], ans:2, tag:"Basics", exp:"Guido van Rossum developed Python as a successor to the ABC programming language at CWI."},
+  {q:"3. Which of the following is the default implementation of Python?", opts:["Jython","PyPy","CPython","IronPython"], ans:2, tag:"Basics", exp:"CPython (written in C) is the default and reference implementation of Python."},
+  {q:"4. What is the file extension of compiled Python bytecode files?", opts:[".py",".pyc",".pyb",".obj"], ans:1, tag:"Basics", exp:"Python compiles .py source files into .pyc bytecode files stored in __pycache__."},
+  {q:"5. Which PEP defines the official Style Guide for Python code?", opts:["PEP 1","PEP 8","PEP 20","PEP 257"], ans:1, tag:"Basics", exp:"PEP 8 is the Style Guide for Python Code; PEP 20 is the Zen of Python."},
+  {q:"6. How many keywords in Python 3 start with a capital letter?", opts:["0","2","3","5"], ans:2, tag:"Basics", exp:"Only 3 keywords start with a capital letter: True, False, and None."},
+  {q:"7. Which of the following is NOT a Python keyword?", opts:["pass","assert","eval","nonlocal"], ans:2, tag:"Basics", exp:"eval is a built-in function, NOT a reserved keyword."},
+  {q:"8. Which of the following is an INVALID Python identifier?", opts:["_total","total_1","1total","Total"], ans:2, tag:"Basics", exp:"Identifiers cannot begin with a digit (0-9)."},
+  {q:"9. What is the return type of the input() function in Python 3?", opts:["int","float","str","Depends on input"], ans:2, tag:"Basics", exp:"In Python 3, input() ALWAYS returns a string (str)."},
+  {q:"10. What does print(print('BPSC')) output?", opts:["BPSC","BPSC followed by None","None","Error"], ans:1, tag:"Basics", exp:"Inner print('BPSC') prints BPSC and returns None, which the outer print() then prints."},
+  {q:"11. Small integer caching (interning) in CPython caches integers in which range?", opts:["0 to 127","-5 to 256","-128 to 127","0 to 255"], ans:1, tag:"Basics", exp:"CPython pre-allocates and caches small integers from -5 to 256 inclusive."},
+  {q:"12. Which mechanism is Python's primary memory management / garbage collection strategy?", opts:["Manual free()","Reference Counting","Mark-and-Sweep only","Stop-and-Copy"], ans:1, tag:"Basics", exp:"CPython uses Reference Counting as its primary mechanism, supplemented by a cyclic GC."},
+
+  // Data Types & Operators (13-30)
+  {q:"13. What is the output of: print(2 ** 3 ** 2)?", opts:["64","512","36","18"], ans:1, tag:"Operators", exp:"Exponentiation (**) is right-to-left associative: 2 ** (3 ** 2) = 2 ** 9 = 512."},
+  {q:"14. What is the output of: print(-7 // 2)?", opts:["-3","-3.5","-4","3"], ans:2, tag:"Operators", exp:"Floor division rounds down toward -infinity: floor(-3.5) = -4."},
+  {q:"15. What is the output of: print(-7 % 2)?", opts:["-1","1","0","-3"], ans:1, tag:"Operators", exp:"a % b = a - (a // b) * b = -7 - (-4)*2 = 1. Remainder takes the sign of divisor (2)."},
+  {q:"16. What is the output of: print(7 % -2)?", opts:["1","-1","3","-3"], ans:1, tag:"Operators", exp:"7 // -2 = -4; 7 - (-4)*(-2) = 7 - 8 = -1 (matches sign of divisor -2)."},
+  {q:"17. What is the output of: print(type(10 / 2))?", opts:["<class 'int'>","<class 'float'>","<class 'complex'>","<class 'double'>"], ans:1, tag:"Data Types", exp:"True division (/) ALWAYS returns a float in Python 3 (5.0)."},
+  {q:"18. What is the output of: print(round(2.5), round(3.5))?", opts:["3 4","2 3","2 4","3 3"], ans:2, tag:"Data Types", exp:"Python 3 uses Banker's Rounding (round half to nearest even integer): 2.5->2, 3.5->4."},
+  {q:"19. What is the output of: print(0.1 + 0.2 == 0.3)?", opts:["True","False","Error","None"], ans:1, tag:"Data Types", exp:"Due to IEEE 754 binary floating-point representation, 0.1 + 0.2 = 0.30000000000000004 != 0.3."},
+  {q:"20. What is the output of: print(bool('False'))?", opts:["False","True","None","Error"], ans:1, tag:"Data Types", exp:"Any non-empty string is truthy, even if its contents are 'False'."},
+  {q:"21. What is the output of: print(isinstance(True, int))?", opts:["True","False","TypeError","None"], ans:0, tag:"Data Types", exp:"In Python, bool is a subclass of int (True == 1, False == 0)."},
+  {q:"22. What is the output of: print(~5)?", opts:["-5","-6","4","6"], ans:1, tag:"Operators", exp:"Bitwise NOT ~x = -(x + 1), so ~5 = -6."},
+  {q:"23. What is the output of: print(5 << 2)?", opts:["10","20","1","25"], ans:1, tag:"Operators", exp:"Left shift x << n equals x * (2 ** n) = 5 * 4 = 20."},
+  {q:"24. What is the output of: print(0 or 5 and 7)?", opts:["0","5","7","True"], ans:2, tag:"Operators", exp:"'and' has higher precedence than 'or': 5 and 7 -> 7; 0 or 7 -> 7."},
+  {q:"25. What is the output of: print(1 < 2 == True)?", opts:["True","False","Error","None"], ans:1, tag:"Operators", exp:"Chained comparison expands to (1 < 2) and (2 == True), which is True and False -> False."},
+  {q:"26. What does the 'is' operator check in Python?", opts:["Value equality","Memory identity (id)","Data type only","Alphabetical order"], ans:1, tag:"Operators", exp:"'is' checks whether two variables point to the exact same object in memory (id(a) == id(b))."},
+  {q:"27. Which operator is known as the Walrus operator (introduced in Python 3.8)?", opts:["==","!=",":=","->"], ans:2, tag:"Operators", exp:":= is the assignment expression (Walrus) operator."},
+  {q:"28. What happens when we run: int('3.14')?", opts:["3","3.14","ValueError","TypeError"], ans:2, tag:"Data Types", exp:"int() cannot directly parse a float-formatted string; it raises ValueError."},
+  {q:"29. Which of the following data types is MUTABLE?", opts:["tuple","frozenset","str","bytearray"], ans:3, tag:"Data Types", exp:"bytearray, list, dict, and set are mutable; tuple, frozenset, str, and bytes are immutable."},
+  {q:"30. What is the output of: x = 5; print(++x)?", opts:["6","5","SyntaxError","7"], ans:1, tag:"Operators", exp:"Python has no ++ increment operator; ++x is parsed as unary +(+x) which evaluates to 5."},
+
+  // Control Flow (31-37)
+  {q:"31. When does the 'else' block of a 'for' or 'while' loop execute?", opts:["Always","Only if break runs","Only if the loop completes without break","Only if loop runs 0 times"], ans:2, tag:"Control Flow", exp:"A loop's else clause runs ONLY when the loop terminates normally (no break executed)."},
+  {q:"32. How many times will 'for i in range(5, 1, 1):' execute?", opts:["5","4","1","0"], ans:3, tag:"Control Flow", exp:"Since start (5) > stop (1) with positive step (+1), range is empty (0 iterations)."},
+  {q:"33. What happens if step=0 in range(1, 10, 0)?", opts:["Infinite loop","Returns empty range","ValueError","TypeError"], ans:2, tag:"Control Flow", exp:"range() step argument must not be zero; it raises ValueError."},
+  {q:"34. Which statement acts as a null / do-nothing placeholder in Python?", opts:["continue","break","pass","skip"], ans:2, tag:"Control Flow", exp:"pass is a null operation used where syntax requires a statement."},
+  {q:"35. Which loop construct does Python NOT have natively?", opts:["for","while","do-while","nested loops"], ans:2, tag:"Control Flow", exp:"Python does not have a native do-while loop."},
+  {q:"36. In Python 3.10+, which keyword introduces structural pattern matching?", opts:["switch","match","select","when"], ans:1, tag:"Control Flow", exp:"Python 3.10 added match-case structural pattern matching (using _ as default case)."},
+  {q:"37. What does zip([1, 2, 3], ['a', 'b']) produce when converted to a list?", opts:["[(1,'a'), (2,'b'), (3,None)]","[(1,'a'), (2,'b')]","ValueError","[(1,2,3), ('a','b')]"], ans:1, tag:"Control Flow", exp:"zip() stops as soon as the shortest input iterable is exhausted."},
+
+  // Strings (38-46)
+  {q:"38. What is the output of: 'PYTHON'[::-1]?", opts:["'PYTHON'","'NOHTYP'","'N'","Error"], ans:1, tag:"Strings", exp:"Step -1 reverses the string."},
+  {q:"39. What is the output of: 'BPSC'[10:20]?", opts:["IndexError","'' (empty string)","'BPSC'","None"], ans:1, tag:"Strings", exp:"String slicing never raises IndexError; out-of-range slices return an empty string."},
+  {q:"40. Which string method returns -1 when a substring is NOT found?", opts:["index()","find()","locate()","search()"], ans:1, tag:"Strings", exp:"find() returns -1 on failure, whereas index() raises ValueError."},
+  {q:"41. What does 'a-b-c'.partition('-') return?", opts:["['a', 'b', 'c']","('a', '-', 'b-c')","('a', 'b', 'c')","['a', '-', 'b-c']"], ans:1, tag:"Strings", exp:"partition() splits on the first occurrence and always returns a 3-tuple."},
+  {q:"42. What is the output of: 'hello world'.capitalize()?", opts:["'Hello World'","'Hello world'","'HELLO WORLD'","'hello World'"], ans:1, tag:"Strings", exp:"capitalize() capitalizes only the first character of the entire string; title() capitalizes every word."},
+  {q:"43. What is the output of: ord('A')?", opts:["64","65","97","48"], ans:1, tag:"Strings", exp:"ASCII/Unicode code point of 'A' is 65 ('a' is 97, '0' is 48)."},
+  {q:"44. What is the output of: '1' + '2' * 3?", opts:["'121212'","'1222'","'9'","TypeError"], ans:1, tag:"Strings", exp:"* has higher precedence than +: '2' * 3 -> '222', then '1' + '222' -> '1222'."},
+  {q:"45. What is the output of: 'abc' * -3?", opts:["'cbacbacba'","'' (empty string)","ValueError","TypeError"], ans:1, tag:"Strings", exp:"Multiplying a string or list by 0 or a negative integer produces an empty string/list."},
+  {q:"46. Which prefix creates a raw string in Python (ignoring escape sequences)?", opts:["f","b","r","u"], ans:2, tag:"Strings", exp:"Prefix r or R (e.g., r'C:\\new') treats backslashes literally."},
+
+  // Lists, Tuples, Sets, Dicts (47-65)
+  {q:"47. What is the output of: L=[1,2]; L.append([3,4]); print(len(L))?", opts:["2","3","4","Error"], ans:1, tag:"Data Structures", exp:"append() adds [3,4] as a single nested list element, so len(L) becomes 3."},
+  {q:"48. What is the output of: L=[1,2]; L.extend([3,4]); print(len(L))?", opts:["2","3","4","Error"], ans:2, tag:"Data Structures", exp:"extend() unpacks [3,4] and adds each element individually, making L = [1,2,3,4]."},
+  {q:"49. What is the output of: a=[3,1,2]; print(a.sort())?", opts:["[1, 2, 3]","[3, 1, 2]","None","Error"], ans:2, tag:"Data Structures", exp:"list.sort() sorts in-place and returns None."},
+  {q:"50. Which function creates a completely independent copy of a nested list?", opts:["a.copy()","a[:]","copy.copy(a)","copy.deepcopy(a)"], ans:3, tag:"Data Structures", exp:"Only copy.deepcopy() recursively duplicates nested mutable objects."},
+  {q:"51. What is the output of: grid = [[0]*2]*2; grid[0][0] = 5; print(grid)?", opts:["[[5, 0], [0, 0]]","[[5, 0], [5, 0]]","[[5, 5], [5, 5]]","Error"], ans:1, tag:"Data Structures", exp:"[[0]*2]*2 duplicates references to the SAME inner list, so mutating row 0 mutates row 1 too!"},
+  {q:"52. What is the output of: print(type((5)))?", opts:["<class 'tuple'>","<class 'int'>","<class 'list'>","Error"], ans:1, tag:"Data Structures", exp:"A single-element tuple requires a trailing comma: (5,)."},
+  {q:"53. How many built-in methods does a Python tuple have?", opts:["0","2","5","11"], ans:1, tag:"Data Structures", exp:"Tuples have only 2 public methods: count() and index()."},
+  {q:"54. What happens on: t = (1, [2, 3]); t[1].append(4); print(t)?", opts:["TypeError","(1, [2, 3])","(1, [2, 3, 4])","[1, 2, 3, 4]"], ans:2, tag:"Data Structures", exp:"The tuple's reference at index 1 didn't change; the mutable list inside it mutated."},
+  {q:"55. What is the output of: print(type({}))?", opts:["<class 'set'>","<class 'dict'>","<class 'tuple'>","<class 'list'>"], ans:1, tag:"Data Structures", exp:"{} creates an empty dictionary. Use set() to create an empty set."},
+  {q:"56. What is the length of d = {1: 'a', True: 'b', 1.0: 'c'}?", opts:["3","2","1","TypeError"], ans:2, tag:"Data Structures", exp:"1 == True == 1.0 with identical hash values, so all three map to the same single key."},
+  {q:"57. Which of the following CANNOT be used as a dictionary key?", opts:["(1, 2)","'hello'","(1, [2, 3])","frozenset({1, 2})"], ans:2, tag:"Data Structures", exp:"(1, [2, 3]) contains a mutable list, making the tuple unhashable (TypeError)."},
+  {q:"58. Which set method removes an element WITHOUT raising KeyError if absent?", opts:["remove()","discard()","pop()","clear()"], ans:1, tag:"Data Structures", exp:"discard() does nothing if the element is missing; remove() raises KeyError."},
+  {q:"59. What does {1, 2, 3} ^ {2, 3, 4} evaluate to?", opts:["{2, 3}","{1, 4}","{1, 2, 3, 4}","{1}"], ans:1, tag:"Data Structures", exp:"^ is Symmetric Difference (elements in either set, but not in both)."},
+  {q:"60. In Python 3.7+, what does dict.popitem() remove and return?", opts:["A random item","The first inserted item","The last inserted (key, value) pair","Only the last key"], ans:2, tag:"Data Structures", exp:"Since Python 3.7, popitem() removes and returns the last inserted (k, v) pair (LIFO)."},
+  {q:"61. What is the average time complexity of membership testing (x in s) for a Python set or dict?", opts:["O(1)","O(log n)","O(n)","O(n log n)"], ans:0, tag:"Data Structures", exp:"Sets and dictionaries are implemented as hash tables, giving O(1) average lookup."},
+  {q:"62. What does d.get('z', 99) return if 'z' is not in dictionary d?", opts:["KeyError","None","99","False"], ans:2, tag:"Data Structures", exp:"d.get(key, default) returns the specified default value (99) when key is absent."},
+  {q:"63. What is the output of: a, *b, c = (1, 2, 3, 4, 5); print(type(b))?", opts:["tuple","list","set","int"], ans:1, tag:"Data Structures", exp:"Extended starred unpacking (*b) ALWAYS captures elements into a list."},
+  {q:"64. What is the output of: a=[1,2]; b=a; b+=[3]; print(a)?", opts:["[1, 2]","[1, 2, 3]","Error","[3]"], ans:1, tag:"Data Structures", exp:"+= on a list mutates it in-place (calls __iadd__), so alias 'a' also sees [1, 2, 3]."},
+  {q:"65. Which operator merges two dictionaries in Python 3.9+?", opts:["+","&","|","^"], ans:2, tag:"Data Structures", exp:"d1 | d2 creates a new merged dictionary in Python 3.9+."},
+
+  // Functions, Scope & Modules (66-76)
+  {q:"66. What is the type of *args inside a function?", opts:["list","tuple","dict","set"], ans:1, tag:"Functions", exp:"*args collects extra positional arguments as a tuple; **kwargs as a dict."},
+  {q:"67. What does a Python function return if no return statement is executed?", opts:["0","False","None","''"], ans:2, tag:"Functions", exp:"Functions without an explicit return implicitly return None."},
+  {q:"68. What is the output of: def f(x, L=[]): L.append(x); return L; f(1); print(f(2))?", opts:["[2]","[1, 2]","[1]","Error"], ans:1, tag:"Functions", exp:"Default mutable arguments are evaluated ONCE at function definition time, persisting across calls."},
+  {q:"69. What does LEGB stand for in Python scope resolution?", opts:["Local, Enclosing, Global, Built-in","Loop, External, Global, Base","Local, External, General, Built-in","Linear, Enclosing, Global, Built-in"], ans:0, tag:"Functions", exp:"LEGB stands for Local -> Enclosing -> Global -> Built-in."},
+  {q:"70. Which keyword modifies a variable defined in an enclosing (outer, non-global) function?", opts:["global","nonlocal","outer","super"], ans:1, tag:"Functions", exp:"nonlocal binds a name to the nearest enclosing function scope."},
+  {q:"71. What is the default maximum recursion depth in Python?", opts:["100","500","1000","Unlimited"], ans:2, tag:"Functions", exp:"sys.getrecursionlimit() defaults to 1000 to prevent C stack overflow."},
+  {q:"72. Which module provides the reduce() function in Python 3?", opts:["itertools","functools","operator","collections"], ans:1, tag:"Functions", exp:"In Python 3, reduce() was moved from built-ins to the functools module."},
+  {q:"73. What range of integers can random.randint(1, 6) return?", opts:["1 to 5","1 to 6 (both inclusive)","0 to 6","2 to 5"], ans:1, tag:"Modules", exp:"random.randint(a, b) includes BOTH endpoints a and b."},
+  {q:"74. What range of integers can random.randrange(1, 6) return?", opts:["1 to 6","1 to 5","0 to 5","2 to 6"], ans:1, tag:"Modules", exp:"randrange(start, stop) excludes stop, returning 1, 2, 3, 4, or 5."},
+  {q:"75. What is the return type of math.sqrt(25) and math.fabs(-5)?", opts:["int","float","complex","str"], ans:1, tag:"Modules", exp:"math.sqrt(), math.fabs(), and math.pow() always return float."},
+  {q:"76. What is the value of __name__ when a Python script is executed directly?", opts:["The filename","'__main__'","'main'","None"], ans:1, tag:"Modules", exp:"When run directly, __name__ is set to '__main__'; when imported, it is the module name."},
+
+  // File Handling & Exceptions (77-86)
+  {q:"77. Which file mode opens a file for writing and ERASES existing content?", opts:["'r'","'a'","'w'","'x'"], ans:2, tag:"File Handling", exp:"'w' truncates (erases) an existing file or creates a new one."},
+  {q:"78. Which file mode raises FileExistsError if the file already exists?", opts:["'w'","'a'","'x'","'r+'"], ans:2, tag:"File Handling", exp:"'x' is exclusive creation mode and fails with FileExistsError if the file exists."},
+  {q:"79. What does f.readlines() return?", opts:["A single string","A list of strings","A tuple of strings","An integer"], ans:1, tag:"File Handling", exp:"readlines() reads all lines and returns them as a list of strings."},
+  {q:"80. Which method returns the current byte offset of the file pointer?", opts:["seek()","tell()","pos()","offset()"], ans:1, tag:"File Handling", exp:"tell() returns the current file position; seek() moves the pointer."},
+  {q:"81. Which module is used for binary serialization (pickling) in Python?", opts:["csv","json","pickle","struct"], ans:2, tag:"File Handling", exp:"pickle.dump() serializes and pickle.load() deserializes Python objects in binary files."},
+  {q:"82. Which exception is raised by pickle.load() when the end of file is reached?", opts:["IndexError","EOFError","StopIteration","FileNotFoundError"], ans:1, tag:"File Handling", exp:"pickle.load() raises EOFError when there are no more objects to read."},
+  {q:"83. Which block in exception handling ALWAYS executes, even if a return statement runs?", opts:["try","except","else","finally"], ans:3, tag:"Exceptions", exp:"The finally block always executes before leaving the try statement."},
+  {q:"84. Which exception is raised when executing (1, 2).append(3)?", opts:["TypeError","AttributeError","ValueError","IndexError"], ans:1, tag:"Exceptions", exp:"Tuples have no append() method, so Python raises AttributeError."},
+  {q:"85. Which keyword is used to manually trigger an exception?", opts:["throw","raise","trigger","except"], ans:1, tag:"Exceptions", exp:"Python uses 'raise' (Java/C++ use 'throw')."},
+  {q:"86. Which base class is at the very top of Python's exception hierarchy?", opts:["Exception","BaseException","Error","RuntimeError"], ans:1, tag:"Exceptions", exp:"BaseException is the root of all exceptions (including SystemExit and KeyboardInterrupt)."},
+
+  // OOP & DSA (87-97)
+  {q:"87. Which dunder method initializes a newly created object in a Python class?", opts:["__new__","__init__","__create__","__start__"], ans:1, tag:"OOP", exp:"__new__ allocates the object; __init__ initializes its attributes."},
+  {q:"88. How is a private attribute __bal inside class Account accessed via name mangling?", opts:["obj.__bal","obj._Account__bal","obj.Account__bal","obj._bal"], ans:1, tag:"OOP", exp:"Python mangles __bal inside class Account to _Account__bal."},
+  {q:"89. What is the first parameter passed to a @classmethod?", opts:["self","cls","this","None"], ans:1, tag:"OOP", exp:"Instance methods receive self; class methods receive cls; static methods receive neither."},
+  {q:"90. Which algorithm does Python 3 use to compute Method Resolution Order (MRO)?", opts:["DFS","BFS","C3 Linearization","Topological Sort"], ans:2, tag:"OOP", exp:"Python 3 uses the C3 Linearization algorithm to resolve multiple inheritance MRO."},
+  {q:"91. Does Python support traditional compile-time method overloading within a class?", opts:["Yes, by parameter count","Yes, by parameter types","No, the latest definition overwrites earlier ones","Only for __init__"], ans:2, tag:"OOP", exp:"Python does not support traditional method overloading; it uses default args / *args instead."},
+  {q:"92. Which data structure works on the LIFO principle?", opts:["Queue","Stack","Deque","Hash Table"], ans:1, tag:"DSA", exp:"Stack follows Last-In, First-Out (LIFO); Queue follows FIFO."},
+  {q:"93. Which Python class provides O(1) append and popleft for implementing a Queue?", opts:["list","tuple","collections.deque","queue.SimpleList"], ans:2, tag:"DSA", exp:"collections.deque supports O(1) appends and pops from both ends (list.pop(0) is O(n))."},
+  {q:"94. What is the worst-case time complexity of Binary Search?", opts:["O(1)","O(log n)","O(n)","O(n log n)"], ans:1, tag:"DSA", exp:"Binary search halves the sorted search space each step, yielding O(log n)."},
+  {q:"95. What is the best-case time complexity of optimized Bubble Sort and Insertion Sort?", opts:["O(1)","O(log n)","O(n)","O(n²)"], ans:2, tag:"DSA", exp:"On an already sorted array, both Insertion Sort and flag-optimized Bubble Sort run in O(n)."},
+  {q:"96. Which sorting algorithm is used internally by Python's sorted() and list.sort()?", opts:["Quick Sort","Merge Sort","Timsort","Heap Sort"], ans:2, tag:"DSA", exp:"Python uses Timsort (hybrid of Merge Sort and Insertion Sort), stable with O(n log n) worst case."},
+  {q:"97. What is the postfix equivalent of the infix expression: A + B * C?", opts:["+ A * B C","A B + C *","A B C * +","A B C + *"], ans:2, tag:"DSA", exp:"* has higher precedence than +: B*C -> BC*, then A + (BC*) -> ABC*+."},
+
+  // NumPy, Pandas, MySQL & Advanced (98-110)
+  {q:"98. What is the output of: np.array([1, 2, 3]) * 2?", opts:["[1, 2, 3, 1, 2, 3]","array([2, 4, 6])","TypeError","array([1, 4, 9])"], ans:1, tag:"NumPy/Pandas", exp:"NumPy performs vectorized element-wise multiplication, unlike Python lists."},
+  {q:"99. Which Pandas data structure is 1-dimensional and size-immutable?", opts:["DataFrame","Series","Panel","Index"], ans:1, tag:"NumPy/Pandas", exp:"Pandas Series is 1D, homogeneous, value-mutable, and size-immutable."},
+  {q:"100. In Pandas, how does df.loc[0:3] differ from df.iloc[0:3]?", opts:["loc includes stop label 3; iloc excludes stop index 3","iloc includes 3; loc excludes 3","Both exclude 3","Both include 3"], ans:0, tag:"NumPy/Pandas", exp:"loc[] is label-based and END-INCLUSIVE; iloc[] is integer-based and END-EXCLUSIVE."},
+  {q:"101. In Pandas, what does axis=1 represent?", opts:["Rows (column-wise operation)","Columns (row-wise operation)","Index only","Header only"], ans:1, tag:"NumPy/Pandas", exp:"axis=0 operates down rows; axis=1 operates across columns."},
+  {q:"102. Which Pandas method replaces NaN (missing) values with a specified value?", opts:["dropna()","fillna()","replacena()","isna()"], ans:1, tag:"NumPy/Pandas", exp:"fillna(val) replaces missing NaN values; dropna() removes rows/columns with NaN."},
+  {q:"103. Which Matplotlib function plots a histogram for continuous frequency distribution?", opts:["plt.bar()","plt.hist()","plt.plot()","plt.scatter()"], ans:1, tag:"NumPy/Pandas", exp:"plt.hist() plots histograms; plt.bar() plots categorical bar charts."},
+  {q:"104. In Python-MySQL connectivity, which method saves INSERT/UPDATE changes permanently?", opts:["execute()","save()","commit()","close()"], ans:2, tag:"MySQL", exp:"con.commit() permanently persists DML transactions to the database."},
+  {q:"105. What does cursor.fetchall() return in mysql.connector?", opts:["A dictionary","A list of tuples","A single tuple","A pandas DataFrame"], ans:1, tag:"MySQL", exp:"fetchall() returns all remaining rows as a list of tuples (empty list if none)."},
+  {q:"106. Which cursor attribute returns the number of rows affected by the last execute()?", opts:["cursor.count","cursor.rowcount","cursor.length","cursor.rows"], ans:1, tag:"MySQL", exp:"cursor.rowcount gives the count of rows fetched or affected."},
+  {q:"107. Which keyword turns a Python function into a lazy Generator?", opts:["return","yield","async","gen"], ans:1, tag:"Advanced", exp:"yield pauses function state and produces values lazily one at a time."},
+  {q:"108. What exception does next() raise when an iterator or generator is exhausted?", opts:["EOFError","IndexError","StopIteration","EndError"], ans:2, tag:"Advanced", exp:"Exhausted iterators and generators raise StopIteration."},
+  {q:"109. What is the difference between re.match() and re.search()?", opts:["match() checks only at the start of string; search() checks anywhere","search() checks only at the start","match() returns all matches","Both are identical"], ans:0, tag:"Advanced", exp:"re.match() anchors at index 0; re.search() finds the first match anywhere in the string."},
+  {q:"110. Which regex metacharacter matches any single digit (0-9)?", opts:["\\w","\\s","\\d","\\D"], ans:2, tag:"Advanced", exp:"\\d matches any digit [0-9]; \\D matches non-digit; \\w matches word chars; \\s matches whitespace."}
 ];
 
-let score = 0, attempted = 0;
+let score = 0, attempted = 0, activeTag = "All";
+const answeredState = {};
+
+const tags = ["All", ...new Set(mcqs.map(m => m.tag))];
+
+function renderFilters() {
+  const bar = document.getElementById("filterBar");
+  bar.innerHTML = tags.map(t => `<button class="filter-chip ${t===activeTag?'active':''}" onclick="setFilter('${t}')">${t}</button>`).join("");
+}
+
+function setFilter(tag) {
+  activeTag = tag;
+  renderFilters();
+  renderMCQs();
+}
 
 function renderMCQs() {
   const container = document.getElementById("mcqContainer");
   container.innerHTML = "";
   mcqs.forEach((m, idx) => {
+    if (activeTag !== "All" && m.tag !== activeTag) return;
+    const state = answeredState[idx];
     const card = document.createElement("div");
     card.className = "mcq-card";
     card.innerHTML = `
       <div class="mcq-q">${m.q} <span class="mcq-tag">${m.tag}</span></div>
       <div class="options" id="opts-${idx}">
-        ${m.opts.map((o, i) => `<button class="opt-btn" onclick="checkAns(${idx}, ${i}, this)">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}
+        ${m.opts.map((o, i) => {
+          let cls = "opt-btn";
+          let dis = "";
+          if (state !== undefined) {
+            dis = "disabled";
+            if (i === m.ans) cls += " correct";
+            else if (i === state && state !== m.ans) cls += " wrong";
+          }
+          return `<button class="${cls}" ${dis} onclick="checkAns(${idx}, ${i})">${String.fromCharCode(65+i)}. ${o}</button>`;
+        }).join("")}
       </div>
-      <div class="mcq-exp" id="exp-${idx}"><strong>Explanation:</strong> ${m.exp}</div>
+      <div class="mcq-exp ${state !== undefined ? 'show' : ''}" id="exp-${idx}"><strong>Explanation:</strong> ${m.exp}</div>
     `;
     container.appendChild(card);
   });
 }
 
-function checkAns(qIdx, optIdx, btn) {
-  const parent = document.getElementById("opts-" + qIdx);
-  const buttons = parent.querySelectorAll(".opt-btn");
-  buttons.forEach(b => b.disabled = true);
+function checkAns(qIdx, optIdx) {
+  if (answeredState[qIdx] !== undefined) return;
+  answeredState[qIdx] = optIdx;
   attempted++;
-  if (optIdx === mcqs[qIdx].ans) {
-    btn.classList.add("correct");
-    score++;
-  } else {
-    btn.classList.add("wrong");
-    buttons[mcqs[qIdx].ans].classList.add("correct");
-  }
-  document.getElementById("exp-" + qIdx).classList.add("show");
+  if (optIdx === mcqs[qIdx].ans) score++;
   document.getElementById("scoreDisplay").textContent = `Score: ${score} / ${mcqs.length} (Attempted: ${attempted})`;
+  renderMCQs();
 }
 
 function resetQuiz() {
   score = 0; attempted = 0;
+  for (let k in answeredState) delete answeredState[k];
   document.getElementById("scoreDisplay").textContent = `Score: 0 / ${mcqs.length} (Attempted: 0)`;
   renderMCQs();
 }
@@ -1021,13 +1408,11 @@ document.getElementById("searchInput").addEventListener("input", function(e) {
   });
 });
 
+renderFilters();
 renderMCQs();
 </script>
 </body>
 </html>
-"""
+""")
 
-with open("BPSC_TRE_Python_Complete_Notes.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print("Generated BPSC_TRE_Python_Complete_Notes.html successfully! Size:", len(html_content), "bytes")
+print(f"Successfully generated {filename} | Size: {len(full_html):,} bytes | MCQs count: 110")
